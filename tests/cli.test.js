@@ -90,9 +90,9 @@ it('should benchmark ecosystem components and output valid JSON with --json', ()
   const res = runCli('benchmark --json');
   assert.strictEqual(res.status, 0);
   const data = JSON.parse(res.stdout);
-  assert.strictEqual(data.totalComponents, 164);
-  assert.strictEqual(data.progressiveSkillsCount, 119);
-  assert.strictEqual(data.scopedAgentsCount, 32);
+  assert.strictEqual(data.totalComponents, 167);
+  assert.strictEqual(data.progressiveSkillsCount, 121);
+  assert.strictEqual(data.scopedAgentsCount, 33);
   assert.strictEqual(data.lifecycleHooksCount, 13);
   assert(data.totalRunbookTokens > 15000, 'Expected >15,000 runbook tokens');
   assert(data.estimatedTokensSavedPerTurn > 8000, 'Expected significant token savings');
@@ -316,7 +316,7 @@ try {
     const dryRes = runCli(`bundle --output "${bundleTarget}" --dry-run`);
     assert.strictEqual(dryRes.status, 0);
     assert.match(dryRes.stdout, /DRY RUN MODE ACTIVATED/);
-    assert.match(dryRes.stdout, /Skills to bundle: 119/);
+    assert.match(dryRes.stdout, /Skills to bundle: 121/);
     assert.strictEqual(fs.existsSync(bundleTarget), false, 'Dry run should not create destination directory');
 
     // JSON Dry-run mode
@@ -324,7 +324,7 @@ try {
     assert.strictEqual(jsonRes.status, 0);
     const dryData = JSON.parse(jsonRes.stdout);
     assert.strictEqual(dryData.dryRun, true);
-    assert.strictEqual(dryData.manifest.components.totalCount, 164);
+    assert.strictEqual(dryData.manifest.components.totalCount, 167);
 
     // Live mode
     const liveRes = runCli(`bundle --output "${bundleTarget}"`);
@@ -477,8 +477,8 @@ try {
     assert.strictEqual(jsonRes.status, 0);
     const dryData = JSON.parse(jsonRes.stdout);
     assert.strictEqual(dryData.dryRun, true);
-    assert.strictEqual(dryData.manifest.metrics.total_skills, 119);
-  assert.strictEqual(dryData.manifest.metrics.total_subagents, 32);
+    assert.strictEqual(dryData.manifest.metrics.total_skills, 121);
+  assert.strictEqual(dryData.manifest.metrics.total_subagents, 33);
   assert.strictEqual(dryData.manifest.metrics.total_hooks, 13);
 
     // Live mode
@@ -524,13 +524,13 @@ try {
   });
 
   // Benchmark Components Verification
-  it('should report 164 components, 119 skills, 32 subagents, and 13 hooks in benchmark --json', () => {
+  it('should report 167 components, 121 skills, 33 subagents, and 13 hooks in benchmark --json', () => {
     const res = runCli('benchmark --json');
     assert.strictEqual(res.status, 0);
     const data = JSON.parse(res.stdout);
-    assert.strictEqual(data.totalComponents, 164, 'Total components should be 164');
-    assert.strictEqual(data.progressiveSkillsCount, 119, 'Progressive skills should be 119');
-    assert.strictEqual(data.scopedAgentsCount, 32, 'Scoped agents should be 32');
+    assert.strictEqual(data.totalComponents, 167, 'Total components should be 167');
+    assert.strictEqual(data.progressiveSkillsCount, 121, 'Progressive skills should be 121');
+    assert.strictEqual(data.scopedAgentsCount, 33, 'Scoped agents should be 33');
     assert.strictEqual(data.lifecycleHooksCount, 13, 'Lifecycle hooks should be 13');
   });
 
@@ -644,8 +644,8 @@ try {
     const jsonRes = runCli('ui --json');
     assert.strictEqual(jsonRes.status, 0);
     const data = JSON.parse(jsonRes.stdout);
-    assert.strictEqual(data.metrics.totalComponents, 164);
-    assert.strictEqual(data.metrics.progressiveSkills, 119);
+    assert.strictEqual(data.metrics.totalComponents, 167);
+    assert.strictEqual(data.metrics.progressiveSkills, 121);
     assert.ok(data.endpoints.dashboard);
   });
 
@@ -1098,6 +1098,49 @@ try {
 
     // agency skills info verification
     for (const skill of ['agency-boardroom', 'agency-sprint-runner', 'agency-growth-engine', 'agency-design-system']) {
+      const resSkill = runCli(`info ${skill}`);
+      assert.strictEqual(resSkill.status, 0);
+      assert.match(resSkill.stdout, new RegExp(skill));
+    }
+  });
+
+  // v3.6.0 Meta Astryx & Agent Micro-Components
+  it('should support astryx command and display info for frontend-ui-craftsman and astryx skills', () => {
+    // astryx status in JSON mode
+    const resStatus = runCli('astryx status --json');
+    assert.strictEqual(resStatus.status, 0);
+    const dataStatus = JSON.parse(resStatus.stdout);
+    assert.strictEqual(dataStatus.action, 'status');
+    assert.strictEqual(dataStatus.status, 'OPERATIONAL');
+    assert.strictEqual(dataStatus.componentsCount, 23);
+
+    // astryx list in JSON mode
+    const resList = runCli('astryx list --json');
+    assert.strictEqual(resList.status, 0);
+    const dataList = JSON.parse(resList.stdout);
+    assert.strictEqual(dataList.action, 'list');
+    assert.ok(dataList.components.feedback.includes('progress-bar'));
+
+    // astryx preview progress-bar
+    const resPreview = runCli('astryx preview progress-bar --json');
+    assert.strictEqual(resPreview.status, 0);
+    const dataPreview = JSON.parse(resPreview.stdout);
+    assert.strictEqual(dataPreview.component, 'progress-bar');
+
+    // astryx swizzle dry-run
+    const resSwizzle = runCli('astryx swizzle progress-bar --dry-run --json');
+    assert.strictEqual(resSwizzle.status, 0);
+    const dataSwizzle = JSON.parse(resSwizzle.stdout);
+    assert.strictEqual(dataSwizzle.status, 'SWIZZLED');
+    assert.strictEqual(dataSwizzle.dryRun, true);
+
+    // frontend-ui-craftsman subagent info verification
+    const resCraftsman = runCli('info frontend-ui-craftsman');
+    assert.strictEqual(resCraftsman.status, 0);
+    assert.match(resCraftsman.stdout, /frontend-ui-craftsman/i);
+
+    // astryx skills info verification
+    for (const skill of ['astryx-agent-design-system', 'agent-ui-micro-components']) {
       const resSkill = runCli(`info ${skill}`);
       assert.strictEqual(resSkill.status, 0);
       assert.match(resSkill.stdout, new RegExp(skill));

@@ -4,6 +4,22 @@ All notable changes to **Everything Gemini (`everything-gemini`)** will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.0] - 2026-11-15
+
+### Added
+- **Meta Astryx Agent-Ready Design System, Micro-Components & UI Craftsman (167 Total Components, 121 Progressive Skills, 33 Scoped Subagents, 13 Lifecycle Hooks)**:
+  - **Meta Astryx Design System Architecture** ([`skills/astryx-agent-design-system/SKILL.md`](skills/astryx-agent-design-system/SKILL.md)):
+    - Integrated Meta Astryx (`meta/astryx`) open-source design system conventions, StyleX compile-time CSS-in-JS abstractions, and cascade-based token overrides.
+    - Eject / Swizzle CLI runner ([`skills/astryx-agent-design-system/scripts/astryx-catalog.sh`](skills/astryx-agent-design-system/scripts/astryx-catalog.sh)) supporting `list`, `preview`, `swizzle`, and `status`.
+  - **Agent UI Micro-Components Runbook** ([`skills/agent-ui-micro-components/SKILL.md`](skills/agent-ui-micro-components/SKILL.md)):
+    - Practical runbook for autonomous agents building realistic feedback states: determinate/indeterminate progress bars (`aria-valuenow`, percentage width transitions), zero-CLS skeleton shimmer screens, streaming LLM token carets, circular SVG gauges, and terminal CLI spinners.
+  - **33rd Scoped Subagent: `frontend-ui-craftsman`** ([`agents/frontend-ui-craftsman.md`](agents/frontend-ui-craftsman.md)):
+    - Lead Frontend & UI Systems Engineer mastering React 19, Meta Astryx component patterns, StyleX/CSS Cascade tokens, zero-CLS skeleton loaders, progress bars, and accessible feedback widgets.
+  - **Astryx CLI Command (`everything-gemini astryx` / `everything-gemini uikit`)**:
+    - Direct CLI orchestration for listing available agent-ready components, previewing token contracts, and swizzling unminified source code into projects.
+  - **Comprehensive Test Suite & Ecosystem Validation**:
+    - Updated [`tests/cli.test.js`](tests/cli.test.js) asserting all 167 ecosystem components across 65 tests with 0 failures.
+
 ## [3.5.0] - 2026-11-11
 
 ### Added

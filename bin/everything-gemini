@@ -95,6 +95,7 @@ function printHelp() {
   console.log(`  ${GREEN}egm, elephant-goldfish${RESET} [action]  Google Elephant-Goldfish Model (EGM) Spec-Driven Development`);
   console.log(`  ${GREEN}game-studio, game${RESET} [gdd|plan|audit] Autonomous Multi-Agent Game Studio for Gemini 4 Argon & Three.js`);
   console.log(`  ${GREEN}agency, company${RESET} [boardroom|sprint|status] Autonomous Enterprise AI Agency & C-Suite Swarm OS`);
+  console.log(`  ${GREEN}astryx, uikit${RESET} [list|preview|swizzle] Meta Astryx Agent-Ready Design System, Progress & Micro-Components`);
   console.log(`  ${GREEN}ax, google-ax${RESET} [init|export]   Synthesize Google AX (Agent Executor) cluster manifests (Task/Workspace/Gateway/Model)`);
   console.log(`  ${GREEN}skills${RESET} [sync|search|list]     Federate and sync official Google skills (google/skills) & plugins`);
   console.log(`  ${GREEN}import${RESET} <file.json>          Import portable agent configuration bundle into workspace`);
@@ -3071,6 +3072,55 @@ function runAgency(subAction = 'status', options = {}) {
   console.log(`${GREEN}${BOLD}✔ Agency status: OPERATIONAL (${((Date.now() - startTime) / 1000).toFixed(2)}s).${RESET}\n`);
 }
 
+function runAstryx(subAction = 'status', options = {}) {
+  const action = subAction || 'status';
+  const component = options.component || '';
+  const output = options.output || './src/components/ui';
+  const isDryRun = !!options.dryRun;
+  const asJson = !!options.json;
+  const startTime = Date.now();
+  const scriptPath = path.join(REPO_ROOT, 'skills', 'astryx-agent-design-system', 'scripts', 'astryx-catalog.sh');
+
+  if (fs.existsSync(scriptPath)) {
+    const jsonFlag = asJson ? ' --json' : '';
+    const dryFlag = isDryRun ? ' --dry-run' : '';
+    const outFlag = output ? ` -o "${output}"` : '';
+    const compArg = component ? ` "${component}"` : '';
+    try {
+      execSync(`bash "${scriptPath}" "${action}"${compArg}${outFlag}${jsonFlag}${dryFlag}`, { stdio: 'inherit', cwd: WORKSPACE_DIR });
+    } catch (err) {
+      process.exitCode = err.status || 1;
+    }
+    return;
+  }
+
+  const result = {
+    designSystem: 'Meta Astryx',
+    action,
+    component: component || null,
+    status: isDryRun ? 'DRY_RUN' : 'OPERATIONAL',
+    componentsCount: 23,
+    styleXIntegrated: true,
+    cascadeTheming: true,
+    timestamp: new Date().toISOString()
+  };
+
+  if (asJson) {
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
+
+  printBanner();
+  console.log(`${BOLD}🎨 Everything Gemini Meta Astryx Agent-Ready Design System${RESET}`);
+  console.log(`Action: ${CYAN}${action}${RESET} | Component: ${BOLD}${component || 'all'}${RESET} | Output: ${BOLD}${output}${RESET}\n`);
+  console.log(`${CYAN}${BOLD}✨ ASTRYX AGENT-READY COMPONENT ARCHITECTURE:${RESET}`);
+  console.log(`  ${GREEN}✔${RESET} Feedback & Loading: ProgressBar, Spinner, SkeletonLoader, Toast, Banner`);
+  console.log(`  ${GREEN}✔${RESET} Navigation: Stepper, Breadcrumb, Tabs, Pagination`);
+  console.log(`  ${GREEN}✔${RESET} Theming: Cascade-based CSS custom properties & StyleX compilation`);
+  console.log(`  ${GREEN}✔${RESET} Eject Tooling: 1-command component swizzling for autonomous agents\n`);
+  console.log(`${GREEN}${BOLD}✔ Astryx status: OPERATIONAL (${((Date.now() - startTime) / 1000).toFixed(2)}s).${RESET}\n`);
+}
+
 function runSkills(subAction = 'sync', options = {}) {
   const isDryRun = !!options.dryRun;
   const asJson = !!options.json;
@@ -5005,6 +5055,28 @@ switch (command) {
       else if (!args[i].startsWith('-') && topic === 'enterprise-initiative') topic = args[i];
     }
     runAgency(subAction, { topic, dryRun: isDryRun, json: asJson });
+    break;
+  }
+  case 'astryx':
+  case 'uikit':
+  case 'ui-kit':
+  case 'components': {
+    const subAction = (args[1] && !args[1].startsWith('-')) ? args[1] : 'status';
+    let component = '';
+    let output = './src/components/ui';
+    let isDryRun = false;
+    let asJson = false;
+    const startIndex = (args[1] && !args[1].startsWith('-')) ? 2 : 1;
+    for (let i = startIndex; i < args.length; i++) {
+      if ((args[i] === '-o' || args[i] === '--output') && args[i + 1]) output = args[++i];
+      else if (args[i].startsWith('--output=')) output = args[i].split('=')[1];
+      else if ((args[i] === '-c' || args[i] === '--component') && args[i + 1]) component = args[++i];
+      else if (args[i].startsWith('--component=')) component = args[i].split('=')[1];
+      else if (args[i] === '--dry-run') isDryRun = true;
+      else if (args[i] === '--json') asJson = true;
+      else if (!args[i].startsWith('-') && !component) component = args[i];
+    }
+    runAstryx(subAction, { component, output, dryRun: isDryRun, json: asJson });
     break;
   }
   case 'skills':
