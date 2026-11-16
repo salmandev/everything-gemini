@@ -90,9 +90,9 @@ it('should benchmark ecosystem components and output valid JSON with --json', ()
   const res = runCli('benchmark --json');
   assert.strictEqual(res.status, 0);
   const data = JSON.parse(res.stdout);
-  assert.strictEqual(data.totalComponents, 167);
-  assert.strictEqual(data.progressiveSkillsCount, 121);
-  assert.strictEqual(data.scopedAgentsCount, 33);
+  assert.strictEqual(data.totalComponents, 171);
+  assert.strictEqual(data.progressiveSkillsCount, 124);
+  assert.strictEqual(data.scopedAgentsCount, 34);
   assert.strictEqual(data.lifecycleHooksCount, 13);
   assert(data.totalRunbookTokens > 15000, 'Expected >15,000 runbook tokens');
   assert(data.estimatedTokensSavedPerTurn > 8000, 'Expected significant token savings');
@@ -316,7 +316,7 @@ try {
     const dryRes = runCli(`bundle --output "${bundleTarget}" --dry-run`);
     assert.strictEqual(dryRes.status, 0);
     assert.match(dryRes.stdout, /DRY RUN MODE ACTIVATED/);
-    assert.match(dryRes.stdout, /Skills to bundle: 121/);
+    assert.match(dryRes.stdout, /Skills to bundle: 124/);
     assert.strictEqual(fs.existsSync(bundleTarget), false, 'Dry run should not create destination directory');
 
     // JSON Dry-run mode
@@ -324,7 +324,7 @@ try {
     assert.strictEqual(jsonRes.status, 0);
     const dryData = JSON.parse(jsonRes.stdout);
     assert.strictEqual(dryData.dryRun, true);
-    assert.strictEqual(dryData.manifest.components.totalCount, 167);
+    assert.strictEqual(dryData.manifest.components.totalCount, 171);
 
     // Live mode
     const liveRes = runCli(`bundle --output "${bundleTarget}"`);
@@ -477,9 +477,9 @@ try {
     assert.strictEqual(jsonRes.status, 0);
     const dryData = JSON.parse(jsonRes.stdout);
     assert.strictEqual(dryData.dryRun, true);
-    assert.strictEqual(dryData.manifest.metrics.total_skills, 121);
-  assert.strictEqual(dryData.manifest.metrics.total_subagents, 33);
-  assert.strictEqual(dryData.manifest.metrics.total_hooks, 13);
+    assert.strictEqual(dryData.manifest.metrics.total_skills, 124);
+    assert.strictEqual(dryData.manifest.metrics.total_subagents, 34);
+    assert.strictEqual(dryData.manifest.metrics.total_hooks, 13);
 
     // Live mode
     const liveRes = runCli(`harness2 "${h2Target}"`);
@@ -524,13 +524,13 @@ try {
   });
 
   // Benchmark Components Verification
-  it('should report 167 components, 121 skills, 33 subagents, and 13 hooks in benchmark --json', () => {
+  it('should report 171 components, 124 skills, 34 subagents, and 13 hooks in benchmark --json', () => {
     const res = runCli('benchmark --json');
     assert.strictEqual(res.status, 0);
     const data = JSON.parse(res.stdout);
-    assert.strictEqual(data.totalComponents, 167, 'Total components should be 167');
-    assert.strictEqual(data.progressiveSkillsCount, 121, 'Progressive skills should be 121');
-    assert.strictEqual(data.scopedAgentsCount, 33, 'Scoped agents should be 33');
+    assert.strictEqual(data.totalComponents, 171, 'Total components should be 171');
+    assert.strictEqual(data.progressiveSkillsCount, 124, 'Progressive skills should be 124');
+    assert.strictEqual(data.scopedAgentsCount, 34, 'Scoped agents should be 34');
     assert.strictEqual(data.lifecycleHooksCount, 13, 'Lifecycle hooks should be 13');
   });
 
@@ -644,8 +644,8 @@ try {
     const jsonRes = runCli('ui --json');
     assert.strictEqual(jsonRes.status, 0);
     const data = JSON.parse(jsonRes.stdout);
-    assert.strictEqual(data.metrics.totalComponents, 167);
-    assert.strictEqual(data.metrics.progressiveSkills, 121);
+    assert.strictEqual(data.metrics.totalComponents, 171);
+    assert.strictEqual(data.metrics.progressiveSkills, 124);
     assert.ok(data.endpoints.dashboard);
   });
 
@@ -1141,6 +1141,49 @@ try {
 
     // astryx skills info verification
     for (const skill of ['astryx-agent-design-system', 'agent-ui-micro-components']) {
+      const resSkill = runCli(`info ${skill}`);
+      assert.strictEqual(resSkill.status, 0);
+      assert.match(resSkill.stdout, new RegExp(skill));
+    }
+  });
+
+  // v4.0.0 Setup, GeminiShield, and Growth/Marketing tests
+  it('should support setup, shield, and marketing commands in v4.0.0 and display info for new components', () => {
+    // setup --json --dry-run
+    const resSetup = runCli('setup --json --dry-run');
+    assert.strictEqual(resSetup.status, 0);
+    const dataSetup = JSON.parse(resSetup.stdout);
+    assert.strictEqual(dataSetup.dryRun, true);
+    assert.strictEqual(dataSetup.availableProfiles.length, 7);
+    assert.strictEqual(dataSetup.selectedProfile, 'developer');
+
+    // install --guided --json --dry-run
+    const resGuided = runCli('install --guided --json --dry-run');
+    assert.strictEqual(resGuided.status, 0);
+    const dataGuided = JSON.parse(resGuided.stdout);
+    assert.strictEqual(dataGuided.dryRun, true);
+
+    // shield scan --json
+    const resShield = runCli('shield scan --json');
+    assert.strictEqual(resShield.status, 0);
+    const dataShield = JSON.parse(resShield.stdout);
+    assert.strictEqual(dataShield.scanner, 'GeminiShield');
+    assert.ok(dataShield.guardrails.safetyShieldActive !== undefined);
+
+    // marketing launch --json
+    const resMktg = runCli('marketing launch --json');
+    assert.strictEqual(resMktg.status, 0);
+    const dataMktg = JSON.parse(resMktg.stdout);
+    assert.strictEqual(dataMktg.system, 'ViralLaunchCraftsman');
+    assert.ok(dataMktg.channels.length >= 4);
+
+    // gemini-shield-sentinel subagent info verification
+    const resSentinel = runCli('info gemini-shield-sentinel');
+    assert.strictEqual(resSentinel.status, 0);
+    assert.match(resSentinel.stdout, /gemini-shield-sentinel/i);
+
+    // new v4.0.0 skills info verification
+    for (const skill of ['gemini-shield', 'viral-launch-craftsman', 'market-intelligence-researcher']) {
       const resSkill = runCli(`info ${skill}`);
       assert.strictEqual(resSkill.status, 0);
       assert.match(resSkill.stdout, new RegExp(skill));

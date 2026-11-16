@@ -4,6 +4,31 @@ All notable changes to **Everything Gemini (`everything-gemini`)** will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0] - 2026-11-16
+
+### Added
+- **Everything Gemini 4.0 "The Gemini Enterprise OS" (171 Total Components, 124 Progressive Skills, 34 Scoped Subagents, 13 Lifecycle Hooks)**:
+  - **5-Layer Operating System Architecture Specification** ([`docs/GEMINI-4.0-REFERENCE-ARCHITECTURE.md`](docs/GEMINI-4.0-REFERENCE-ARCHITECTURE.md)):
+    - Formally defines the 5 operating system layers: (1) Operator Surface, (2) Cognitive & Runtime Engine, (3) Virtual Agency & Swarm Layer, (4) Design & Craftsmanship Engine, and (5) GeminiShield Security & Governance Platform.
+  - **GeminiShield Autonomous Security & Guardrail Engine** ([`skills/gemini-shield/SKILL.md`](skills/gemini-shield/SKILL.md)):
+    - Deep credential scanning for Google Gemini API keys, service accounts, OpenAI/Anthropic keys, and GitHub tokens.
+    - Automated prompt injection & jailbreak heuristics detection.
+    - Tool execution sandboxing verifying principle of least privilege.
+    - Standalone executable scanner script ([`skills/gemini-shield/scripts/shield-scan.sh`](skills/gemini-shield/scripts/shield-scan.sh)) supporting `scan`, `audit`, `fix`, `--dry-run`, and `--json`.
+  - **34th Scoped Subagent: `gemini-shield-sentinel`** ([`agents/gemini-shield-sentinel.md`](agents/gemini-shield-sentinel.md)):
+    - Lead Security Sentinel & Guardrail Auditor verifying workspace permissions, intercepting unsafe bash operations, and guarding against prompt injection.
+  - **Viral Launch Craftsman Runbook** ([`skills/viral-launch-craftsman/SKILL.md`](skills/viral-launch-craftsman/SKILL.md)):
+    - Multi-channel product distribution engine for Product Hunt, Hacker News Show HN, X/Twitter technical threads, Reddit community discussions, and LinkedIn narratives.
+  - **Market Intelligence Researcher** ([`skills/market-intelligence-researcher/SKILL.md`](skills/market-intelligence-researcher/SKILL.md)):
+    - Autonomous competitor analysis, perceptual positioning maps, and developer TAM modeling.
+  - **Guided Onboarding Wizard & CLI Subcommands**:
+    - Added `everything-gemini setup` / `everything-gemini install --guided` for interactive persona-based profile selection.
+    - Added `everything-gemini shield [scan|audit|fix]` for direct security audits.
+    - Added `everything-gemini marketing [launch|research]` for synchronized launch distribution.
+    - Added modular installation profiles: `agency`, `game`, `astryx`, `shield`, and `cloud`.
+  - **Comprehensive Test Suite & Ecosystem Validation**:
+    - Updated [`tests/cli.test.js`](tests/cli.test.js) asserting all 171 ecosystem components across 66 tests with 0 failures.
+
 ## [3.6.0] - 2026-11-15
 
 ### Added

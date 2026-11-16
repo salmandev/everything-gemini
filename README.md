@@ -14,9 +14,9 @@
 [![Status](https://img.shields.io/badge/status-active-success.svg)](https://github.com/salmandev/everything-gemini)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**The open-source agent harness, multi-agent orchestrator, and performance ecosystem for Google Gemini & Antigravity.**
+**The open-source enterprise agent operating system, multi-agent orchestrator, and performance ecosystem for Google Gemini & Antigravity.**
 
-[Live Interactive Showcase](https://salmandev.github.io/everything-gemini/) • [Quickstart](#-quickstart) • [What is everything-gemini?](#-what-is-everything-gemini) • [Architecture](#-architecture--internals) • [Customization Catalog](#-customization-catalog) • [Surfaces Guide](#-the-4-antigravity-surfaces) • [Contributing](CONTRIBUTING.md)
+[Live Interactive Showcase](https://salmandev.github.io/everything-gemini/) • [Reference Architecture](docs/GEMINI-4.0-REFERENCE-ARCHITECTURE.md) • [Quickstart](#-quickstart) • [What is everything-gemini?](#-what-is-everything-gemini) • [Architecture](#-architecture--internals) • [Customization Catalog](#-customization-catalog) • [Surfaces Guide](#-the-4-antigravity-surfaces) • [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -24,77 +24,71 @@
 
 ## ⚡ What is Everything Gemini?
 
-**Google Antigravity** is Google’s state-of-the-art AI-first coding platform, powered by Gemini models, an event-driven execution loop (Cortex), progressive disclosure, multi-surface orchestration (Desktop 2.0, VS Code-based IDE, `agy` CLI, and Python SDK), and localized Knowledge Items (KI).
-
-Out of the box, Antigravity is a formidable pair programmer. But without structured harnesses, agents can suffer from:
-- **Context bloat**: Loading massive guidelines into every prompt turn, eroding the model's reasoning window.
-- **Unchecked execution risks**: Accidentally running destructive terminal commands or pushing unfinished code.
-- **Premature stops**: Quitting multi-step tasks before tests pass or edge cases are verified.
-- **Amnesia between sessions**: Forgetting architectural lessons learned yesterday.
-
-**Everything Gemini (`everything-gemini`)** solves this. It provides a battle-tested harness system consisting of:
-1. 🛡️ **Safety Shield & Lifecycle Hooks (`hooks.json`)**: Deterministic gating for destructive commands, auto-lint formatters, and stop-guard verifiers.
-2. 🧠 **Progressive Disclosure Skills (`skills/`)**: On-demand procedural playbooks that load *only* when needed, saving up to **85% in token overhead**.
-3. 📏 **Hierarchical Rules (`GEMINI.md` / `AGENTS.md`)**: Context-aware coding standards, zero-hallucination protocols, and clean-architecture rules.
-4. 🔌 **Plug-and-Play Plugins (`plugins/`)**: Domain bundles for Fullstack Web, Python AI, DevOps, and Security.
-5. 🌐 **Curated MCP Servers (`mcp/`)**: Production blueprints for Persistent Semantic Memory (`@modelcontextprotocol/server-memory`), High-Performance Cache (`@modelcontextprotocol/server-redis`), Container Engine (`@modelcontextprotocol/server-docker`), Real-Time OLAP (`@modelcontextprotocol/server-clickhouse`), Web Fetch (`server-fetch`), GitHub, PostgreSQL, and SQLite.
-6. 🤖 **Subagent & Browser Automation**: Specialized recipes for autonomous browser subagents with automated WebP recording.
+**Everything Gemini 4.0 ("The Gemini Enterprise OS")** transforms Google Gemini and Antigravity into a fully governed, production-grade autonomous engineering operating system. Built upon a 5-layer enterprise architecture, it provides:
+1. 🧭 **Operator Surface**: Universal CLI (`everything-gemini`), interactive guided setup (`everything-gemini setup`), and mission control TUI.
+2. 🧠 **Cognitive & Runtime Engine**: Dynamic thinking token allocation (Gemini 3.8 Flash/Pro), context caching, and Elephant-Goldfish spec-driven development.
+3. 🏢 **Virtual Agency & Swarms**: C-Suite Avatars (`agency-boardroom`, CEO, CTO, CISO, CMO, CPO, QA, DevOps), Game Studio, and ephemeral swarm orchestrators.
+4. 🎨 **Design Craftsmanship**: Meta Astryx (`meta/astryx`) design tokens, UI micro-components (progress bars, skeleton loaders, circular gauges), and component swizzling (`everything-gemini astryx swizzle`).
+5. 🛡️ **GeminiShield Security Platform**: Autonomous workspace credential scanning, prompt injection defense, eBPF sandboxing, and FinOps token budget guardrails (`everything-gemini shield scan`).
 
 ---
 
 ## 🚀 Quickstart
 
-### 1. Instant Installation via npx (Zero Setup)
+### 1. Instant Guided Onboarding via npx (Zero Setup)
 
-Run this directly in any project directory or terminal:
-
-```bash
-npx everything-gemini install
-```
-
-### 2. One-Line Interactive Installer
+Run our interactive onboarding wizard in any project directory:
 
 ```bash
-# macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/salmandev/everything-gemini/main/scripts/install.sh | bash
+npx everything-gemini setup
 ```
 
-```powershell
-# Windows (PowerShell)
-irm https://raw.githubusercontent.com/salmandev/everything-gemini/main/scripts/install.ps1 | iex
-```
-
-### 3. Via Repository Clone
-```bash
-# Clone the repository
-git clone https://github.com/salmandev/everything-gemini.git
-cd everything-gemini
-
-# Run the Everything Gemini CLI
-./bin/everything-gemini install --profile developer
-```
-
-### 🛡️ Instant PHP2Shell Audit (CVE-2026-109618 / CVE-2026-109619)
-
-Perform non-intrusive defensive security audits on public endpoints and private servers without installing anything:
+Or install your chosen profile directly:
 
 ```bash
-# Audit any public website or API endpoint
-npx everything-gemini phpcheck "https://example.com"
+# Recommended full-stack developer profile
+npx everything-gemini install --profile developer
 
-# Audit local server, container, and detect un-restarted PHP-FPM workers in RAM
-npx everything-gemini phpcheck --server
+# Virtual Agency profile (CEO, CTO, CISO, CMO, Boardroom)
+npx everything-gemini install --profile agency
+
+# Meta Astryx UI profile (Frontend Craftsman, Micro-Components)
+npx everything-gemini install --profile astryx
+
+# GeminiShield Security profile (Credential Scrubbing, eBPF, OPA)
+npx everything-gemini install --profile shield
+
+# Full Enterprise OS (All 171 modular components)
+npx everything-gemini install --profile full
 ```
 
-> Read the full [PHP2Shell Security Advisory & Social Media Launch Kit](docs/LAUNCH_KIT_PHP2SHELL.md) for distribution backport matrices and ready-to-post copy.
+### 2. Autonomous Security & Guardrail Audit (GeminiShield)
+
+```bash
+# Deep-scan workspace for leaked secrets and prompt injection risks
+npx everything-gemini shield scan
+
+# Output structured JSON security report
+npx everything-gemini shield audit --json
+```
+
+### 3. Growth & Viral Launch Distribution
+
+```bash
+# Generate synchronized launch assets (Product Hunt, HN Show HN, Twitter/X, Reddit)
+npx everything-gemini marketing launch
+```
 
 ### 4. Installation Profiles
 
 | Profile | Target Audience | What Gets Installed |
 | :--- | :--- | :--- |
 | **`core`** | Minimalists & Speed | Safety-shield hook, TDD skill, repo-onboarding skill, baseline `GEMINI.md`. |
-| **`developer`** *(Recommended)* | Daily Software Engineers | Core + 33 Scoped Subagents (`agents/`), Autonomous Company OS with C-Suite, Growth & UI Craftsman Avatars (`ceo`, `cto`, `ciso`, `cpo`, `cmo`, `growth-hacker`, `ui-ux-designer`, `frontend-ui-craftsman`, `copywriter`, `fullstack-developer`, `automation-tester`), Frontier Skills (Meta Astryx Design System, Agent UI Micro-Components, Agency Boardroom, Sprint Runner, Growth Engine, Design System, Gemini Game Studios, Gemini 4 Argon 3D & Spatial, Google Elephant-Goldfish Model, Superpowers TDD methodology, Darwin prompt evolution, CVE mitigator, Multimodal vision, 2M context caching, Subagent handoff, Security audit), Fullstack, 3D Games & Python AI plugins, Auto-formatter & Goal-verifier hooks. |
-| **`full`** | Lead Engineers & Archs | Everything: all 121 progressive skills, 33 scoped subagents, full lifecycle hooks suite (13 hooks), 14 MCP blueprints, all plugins including Google Cloud, Agent Platform, and Gemini 4 Argon 3D Suite, configs, and templates (The 167-Component Landmark Release). |
+| **`developer`** *(Recommended)* | Daily Software Engineers | Core + 34 Scoped Subagents (`agents/`), Autonomous Company OS with C-Suite, Growth & UI Craftsman Avatars (`ceo`, `cto`, `ciso`, `cpo`, `cmo`, `gemini-shield-sentinel`, `growth-hacker`, `ui-ux-designer`, `frontend-ui-craftsman`, `copywriter`, `fullstack-developer`, `automation-tester`), Frontier Skills (GeminiShield, Meta Astryx Design System, Agent UI Micro-Components, Agency Boardroom, Sprint Runner, Growth Engine, Design System, Gemini Game Studios, Gemini 4 Argon 3D & Spatial, Google Elephant-Goldfish Model, Superpowers TDD methodology, Darwin prompt evolution, CVE mitigator, Multimodal vision, 2M context caching, Subagent handoff, Security audit), Fullstack, 3D Games & Python AI plugins, Auto-formatter & Goal-verifier hooks. |
+| **`agency`** | AI Founders & Digital Agencies | Virtual Agency suite: C-Suite avatars (CEO, CTO, CISO, CMO, CPO, Copywriter, Growth Hacker), Agency Boardroom, Sprint Runner, Viral Launch Craftsman, and Market Intelligence Researcher. |
+| **`astryx`** | Frontend & UI Designers | Meta Astryx Design System, UI Micro-Components (Progress bars, loaders, circular gauges, skeleton screens), Frontend UI Craftsman, and UI/UX Designer subagents. |
+| **`shield`** | DevSecOps & Security Officers | GeminiShield Sentinel, Security Auditor, CVE Mitigator, eBPF MicroVM sandbox, OPA Gatekeeper, and Safety Shield hooks. |
+| **`full`** | Lead Engineers & Enterprise Architects | Everything: all 124 progressive skills, 34 scoped subagents, full lifecycle hooks suite (13 hooks), 14 MCP blueprints, all plugins including Google Cloud, Agent Platform, and Gemini 4 Argon 3D Suite (The 171-Component Milestone Release). |
 
 ### 5. In CI / GitHub Actions Workflows
 
@@ -223,10 +217,17 @@ Everything Gemini provides specialized subagent specifications designed for Anti
 | **[`growth-hacker`](agents/growth-hacker.md)** | Growth & Viral Loop Engineer | Product-led growth (PLG), AARRR pirate metric funnels, viral loop mechanics, and scientific A/B experiments. |
 | **[`ui-ux-designer`](agents/ui-ux-designer.md)** | Lead Product & Interaction Designer | Design token architecture, responsive wireframes, WCAG AAA accessibility, and component state mapping. |
 | **[`frontend-ui-craftsman`](agents/frontend-ui-craftsman.md)** | Lead Frontend & UI Systems Engineer | React 19, Meta Astryx components, StyleX/CSS cascade tokens, zero-CLS skeleton loaders, progress bars, and accessible feedback widgets. |
+| **[`gemini-shield-sentinel`](agents/gemini-shield-sentinel.md)** | Lead Security Sentinel & Guardrail Auditor | Workspace credential scanning, prompt injection defense, MCP transport verification, and least-privilege tool execution policies. |
 | **[`copywriter`](agents/copywriter.md)** | Senior Technical Copywriter | High-converting landing page value propositions, social launch kits, developer documentation, and terminal microcopy. |
 
 ### 1. Skills (`skills/`)
 Skills in Antigravity are lazy-loaded runbooks. Only their YAML frontmatter (`name` and `description`) is placed into the system prompt. The model only reads the full procedure when the user's prompt triggers the requirement.
+
+- **[`gemini-shield`](skills/gemini-shield/SKILL.md)**: Autonomous security, credential auditing, and prompt-injection guardrail engine. Deep-scans workspaces for exposed API keys, detects prompt injection/jailbreak sequences, verifies least-privilege tool execution, and audits MCP server transports.
+- **[`viral-launch-craftsman`](skills/viral-launch-craftsman/SKILL.md)**: Engineers viral developer product launches, multi-channel distribution kits, Product Hunt showcases, Hacker News Show HNs, X/Twitter technical threads, and community conversion strategies.
+- **[`market-intelligence-researcher`](skills/market-intelligence-researcher/SKILL.md)**: Conducts autonomous developer market research, competitive landscape analysis, pricing tier modeling, and product-led growth (PLG) positioning.
+- **[`astryx-agent-design-system`](skills/astryx-agent-design-system/SKILL.md)**: Meta Astryx (`meta/astryx`) agent-ready design system architecture, StyleX/CSS Cascade theming, accessible React 19 component tokens, and component swizzling (`--eject`).
+- **[`agent-ui-micro-components`](skills/agent-ui-micro-components/SKILL.md)**: Responsive, accessible UI micro-components and feedback states: determinate & indeterminate progress bars, circular gauges, zero-CLS skeleton shimmer loaders, streaming carets, and terminal spinners.
 
 - **[`elephant-goldfish-model`](skills/elephant-goldfish-model/SKILL.md)**: Implements Google's Elephant-Goldfish Model (Dave Rensin) for spec-driven development. Couples long-horizon deep-context Elephant architecture sessions (strict NO CODE rule) with stateless zero-memory Goldfish adversarial review swarms across 4 distinct critical lenses.
 - **[`superpowers`](skills/superpowers/SKILL.md)**: Enforces disciplined agentic software development methodology (inspired by Jesse Vincent's `obra/superpowers`). Conducts interactive specification gathering, creates step-by-step red-green TDD implementation plans, orchestrates scoped subagents, and ensures zero-drift verification before committing changes.
