@@ -1,0 +1,18 @@
+{
+  "name": "plugin-forge",
+  "displayName": "Everything Gemini Plugin Forge",
+  "version": "4.1.0",
+  "description": "Meta-plugin for architecting, scaffolding, validating, and exporting portable Everything Gemini plugins, skills, rules, and MCP server bundles.",
+  "category": "meta",
+  "skills": [
+    "./skills/plugin-forge-architect"
+  ],
+  "rules": [
+    "./rules/plugin-standards.md"
+  ],
+  "agents": [
+    "plugin-architect"
+  ],
+  "hooks": [],
+  "mcpServers": {}
+}

@@ -58,11 +58,27 @@ npx everything-gemini install --profile astryx
 # GeminiShield Security profile (Credential Scrubbing, eBPF, OPA)
 npx everything-gemini install --profile shield
 
-# Full Enterprise OS (All 171 modular components)
+# Full Enterprise OS (All 183 modular components)
 npx everything-gemini install --profile full
+
+# Stitch Design Studio profile (DESIGN.md, React/shadcn, baton loop, Remotion)
+npx everything-gemini install --profile stitch
 ```
 
-### 2. Autonomous Security & Guardrail Audit (GeminiShield)
+### 2. Plugin Marketplace 2.0 & Stitch Design Studio
+
+```bash
+# List, validate, scaffold, and export portable plugins
+npx everything-gemini plugin list
+npx everything-gemini plugin validate
+npx everything-gemini plugin export stitch-design --format portable
+
+# Generate canonical DESIGN.md & run multi-screen Stitch baton loop
+npx everything-gemini stitch design-md --output ./
+npx everything-gemini stitch status
+```
+
+### 3. Autonomous Security & Guardrail Audit (GeminiShield)
 
 ```bash
 # Deep-scan workspace for leaked secrets and prompt injection risks
@@ -72,23 +88,25 @@ npx everything-gemini shield scan
 npx everything-gemini shield audit --json
 ```
 
-### 3. Growth & Viral Launch Distribution
+### 4. Growth & Viral Launch Distribution
 
 ```bash
 # Generate synchronized launch assets (Product Hunt, HN Show HN, Twitter/X, Reddit)
 npx everything-gemini marketing launch
 ```
 
-### 4. Installation Profiles
+### 5. Installation Profiles
 
 | Profile | Target Audience | What Gets Installed |
 | :--- | :--- | :--- |
 | **`core`** | Minimalists & Speed | Safety-shield hook, TDD skill, repo-onboarding skill, baseline `GEMINI.md`. |
-| **`developer`** *(Recommended)* | Daily Software Engineers | Core + 34 Scoped Subagents (`agents/`), Autonomous Company OS with C-Suite, Growth & UI Craftsman Avatars (`ceo`, `cto`, `ciso`, `cpo`, `cmo`, `gemini-shield-sentinel`, `growth-hacker`, `ui-ux-designer`, `frontend-ui-craftsman`, `copywriter`, `fullstack-developer`, `automation-tester`), Frontier Skills (GeminiShield, Meta Astryx Design System, Agent UI Micro-Components, Agency Boardroom, Sprint Runner, Growth Engine, Design System, Gemini Game Studios, Gemini 4 Argon 3D & Spatial, Google Elephant-Goldfish Model, Superpowers TDD methodology, Darwin prompt evolution, CVE mitigator, Multimodal vision, 2M context caching, Subagent handoff, Security audit), Fullstack, 3D Games & Python AI plugins, Auto-formatter & Goal-verifier hooks. |
+| **`developer`** *(Recommended)* | Daily Software Engineers | Core + 36 Scoped Subagents (`agents/`), Autonomous Company OS with C-Suite, Growth & UI Craftsman Avatars (`ceo`, `cto`, `ciso`, `cpo`, `cmo`, `gemini-shield-sentinel`, `stitch-design-engineer`, `plugin-architect`, `growth-hacker`, `ui-ux-designer`, `frontend-ui-craftsman`, `copywriter`, `fullstack-developer`, `automation-tester`), Frontier Skills (GeminiShield, Stitch Design Studio, Meta Astryx Design System, Agent UI Micro-Components, Agency Boardroom, Sprint Runner, Growth Engine, Design System, Gemini Game Studios, Gemini 4 Argon 3D & Spatial, Google Elephant-Goldfish Model, Superpowers TDD methodology, Darwin prompt evolution, CVE mitigator, Multimodal vision, 2M context caching, Subagent handoff, Security audit), Fullstack, 3D Games & Python AI plugins, Auto-formatter & Goal-verifier hooks. |
+| **`stitch`** | Design-to-Code Engineers | Stitch Design Studio plugin (`stitch-enhance-prompt`, `stitch-design-md`, `stitch-react-components`, `stitch-shadcn-ui`, `stitch-loop`, `stitch-remotion-walkthrough`), `stitch-design-engineer`, and `frontend-ui-craftsman`. |
 | **`agency`** | AI Founders & Digital Agencies | Virtual Agency suite: C-Suite avatars (CEO, CTO, CISO, CMO, CPO, Copywriter, Growth Hacker), Agency Boardroom, Sprint Runner, Viral Launch Craftsman, and Market Intelligence Researcher. |
 | **`astryx`** | Frontend & UI Designers | Meta Astryx Design System, UI Micro-Components (Progress bars, loaders, circular gauges, skeleton screens), Frontend UI Craftsman, and UI/UX Designer subagents. |
 | **`shield`** | DevSecOps & Security Officers | GeminiShield Sentinel, Security Auditor, CVE Mitigator, eBPF MicroVM sandbox, OPA Gatekeeper, and Safety Shield hooks. |
-| **`full`** | Lead Engineers & Enterprise Architects | Everything: all 124 progressive skills, 34 scoped subagents, full lifecycle hooks suite (13 hooks), 14 MCP blueprints, all plugins including Google Cloud, Agent Platform, and Gemini 4 Argon 3D Suite (The 171-Component Milestone Release). |
+| **`observability`** | SRE & Incident Responders | Observability & Incident Ops plugin (`log-trace-triage`, `crash-dump-analyzer`), `incident-responder`, and `performance-tuner`. |
+| **`full`** | Lead Engineers & Enterprise Architects | Everything: all 134 progressive skills, 36 scoped subagents, full lifecycle hooks suite (13 hooks), 10 first-party plugins (`plugins/marketplace.json`), 14 MCP blueprints, configs, and templates (The 183-Component Landmark Release). |
 
 ### 5. In CI / GitHub Actions Workflows
 
@@ -166,8 +184,8 @@ everything-gemini/
 ├── bin/                          # Zero-dependency harness & scaffolding CLI
 ├── agents/                       # Scoped subagent fleet (Planner, Reviewer, Release Engineer, etc.)
 ├── scripts/                      # Automated installers and harness validators
-├── plugins/                      # Reusable modular plugins (web-fullstack, python-ai, security-shield, google-cloud)
-├── skills/                       # 121 Progressive disclosure skills (112 core + 9 plugins)
+├── plugins/                      # 10 First-party plugins indexed in plugins/marketplace.json (stitch-design, plugin-forge, observability-ops, workspace-connect, etc.)
+├── skills/                       # 134 Progressive disclosure skills (116 core + 18 plugins)
 ├── rules/                        # Contextual guidelines & standards
 ├── hooks/                        # Event-driven lifecycle hooks (GeminiShield, Auto-lint, ThinkingBudget)
 ├── mcp/                          # Production-ready MCP server blueprints
@@ -217,6 +235,8 @@ Everything Gemini provides specialized subagent specifications designed for Anti
 | **[`growth-hacker`](agents/growth-hacker.md)** | Growth & Viral Loop Engineer | Product-led growth (PLG), AARRR pirate metric funnels, viral loop mechanics, and scientific A/B experiments. |
 | **[`ui-ux-designer`](agents/ui-ux-designer.md)** | Lead Product & Interaction Designer | Design token architecture, responsive wireframes, WCAG AAA accessibility, and component state mapping. |
 | **[`frontend-ui-craftsman`](agents/frontend-ui-craftsman.md)** | Lead Frontend & UI Systems Engineer | React 19, Meta Astryx components, StyleX/CSS cascade tokens, zero-CLS skeleton loaders, progress bars, and accessible feedback widgets. |
+| **[`stitch-design-engineer`](agents/stitch-design-engineer.md)** | Lead Design-to-Code & Stitch Systems Engineer | Prompt enhancement, canonical `DESIGN.md` extraction, React 19 & `shadcn/ui` assembly, multi-screen `stitch-loop` iteration, and Remotion demos. |
+| **[`plugin-architect`](agents/plugin-architect.md)** | Plugin Ecosystem Architect | Plugin Spec v2 `plugin.json` manifests, `marketplace.json` indexing, zero-secret MCP configs, and portable cross-IDE packaging. |
 | **[`gemini-shield-sentinel`](agents/gemini-shield-sentinel.md)** | Lead Security Sentinel & Guardrail Auditor | Workspace credential scanning, prompt injection defense, MCP transport verification, and least-privilege tool execution policies. |
 | **[`copywriter`](agents/copywriter.md)** | Senior Technical Copywriter | High-converting landing page value propositions, social launch kits, developer documentation, and terminal microcopy. |
 

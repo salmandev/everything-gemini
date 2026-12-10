@@ -1,0 +1,28 @@
+{
+  "name": "observability-ops",
+  "displayName": "Everything Gemini Observability & Incident Ops",
+  "version": "4.1.0",
+  "description": "Production observability plugin for log/trace anomaly correlation, thread stack & heap crash-dump forensics, and automated incident triage.",
+  "category": "devops",
+  "skills": [
+    "./skills/log-trace-triage",
+    "./skills/crash-dump-analyzer"
+  ],
+  "rules": [
+    "./rules/observability-standards.md"
+  ],
+  "agents": [
+    "incident-responder",
+    "performance-tuner"
+  ],
+  "hooks": [],
+  "mcpServers": {
+    "sentry": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sentry"
+      ]
+    }
+  }
+}

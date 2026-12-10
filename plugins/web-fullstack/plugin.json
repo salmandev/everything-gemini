@@ -1,3 +1,19 @@
 {
-  "name": "Everything Gemini Web Fullstack Suite"
+  "name": "web-fullstack",
+  "displayName": "Everything Gemini Web Fullstack Suite",
+  "version": "4.1.0",
+  "description": "Responsive modern web architecture, accessible frontend craftsmanship, and fullstack delivery workflows.",
+  "category": "frontend",
+  "skills": [
+    "./skills/responsive-design"
+  ],
+  "rules": [
+    "./rules/frontend-standards.md"
+  ],
+  "agents": [
+    "fullstack-developer",
+    "frontend-ui-craftsman"
+  ],
+  "hooks": [],
+  "mcpServers": {}
 }

@@ -1,6 +1,6 @@
 {
   "name": "everything-gemini",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Everything Gemini (everything-gemini) - The Enterprise Agent Operating System, Multi-Agent Orchestrator & Performance Suite for Gemini & Google Antigravity",
   "main": "bin/everything-gemini",
   "bin": {

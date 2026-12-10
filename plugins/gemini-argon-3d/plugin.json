@@ -1,4 +1,19 @@
 {
-  "name": "Everything Gemini Argon 4 3D & Spatial Suite"
+  "name": "gemini-argon-3d",
+  "displayName": "Everything Gemini Argon 4 3D & Spatial Suite",
+  "version": "4.1.0",
+  "description": "3D spatial computing, WebGPU PBR rendering, and real-time game architecture for Gemini 4 Argon engines.",
+  "category": "gaming",
+  "skills": [
+    "./skills/argon-webgpu-pbr"
+  ],
+  "rules": [
+    "./rules/spatial-standards.md"
+  ],
+  "agents": [
+    "spatial-game-architect",
+    "game-director"
+  ],
+  "hooks": [],
+  "mcpServers": {}
 }
-

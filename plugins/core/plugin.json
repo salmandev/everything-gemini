@@ -1,3 +1,16 @@
 {
-  "name": "Everything Gemini Core Safety & Engineering"
+  "name": "core",
+  "displayName": "Everything Gemini Core Safety & Engineering",
+  "version": "4.1.0",
+  "description": "Foundational engineering discipline, baseline safety guardrails, and core lifecycle hooks for Google Gemini & Antigravity.",
+  "category": "core",
+  "skills": [],
+  "rules": [
+    "./rules/core-practices.md"
+  ],
+  "agents": [],
+  "hooks": [
+    "./hooks.json"
+  ],
+  "mcpServers": {}
 }

@@ -1,0 +1,33 @@
+{
+  "name": "stitch-design",
+  "displayName": "Everything Gemini Stitch Design Studio",
+  "version": "4.1.0",
+  "description": "End-to-end AI design-to-code studio: prompt enhancement, canonical DESIGN.md extraction, React & shadcn/ui codegen, autonomous multi-screen stitch-loop, and Remotion video walkthroughs.",
+  "category": "design",
+  "skills": [
+    "./skills/stitch-enhance-prompt",
+    "./skills/stitch-design-md",
+    "./skills/stitch-react-components",
+    "./skills/stitch-shadcn-ui",
+    "./skills/stitch-loop",
+    "./skills/stitch-remotion-walkthrough"
+  ],
+  "rules": [
+    "./rules/design-to-code.md"
+  ],
+  "agents": [
+    "stitch-design-engineer",
+    "frontend-ui-craftsman",
+    "ui-ux-designer"
+  ],
+  "hooks": [],
+  "mcpServers": {
+    "stitch-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@stitch-design/mcp-server"
+      ]
+    }
+  }
+}

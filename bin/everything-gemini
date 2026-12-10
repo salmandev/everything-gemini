@@ -99,6 +99,8 @@ function printHelp() {
   console.log(`  ${GREEN}game-studio, game${RESET} [gdd|plan|audit] Autonomous Multi-Agent Game Studio for Gemini 4 Argon & Three.js`);
   console.log(`  ${GREEN}agency, company${RESET} [boardroom|sprint|status] Autonomous Enterprise AI Agency & C-Suite Swarm OS`);
   console.log(`  ${GREEN}astryx, uikit${RESET} [list|preview|swizzle] Meta Astryx Agent-Ready Design System, Progress & Micro-Components`);
+  console.log(`  ${GREEN}plugin, plugins${RESET} [list|info|create|validate|export] Manage Everything Gemini Plugin Marketplace 2.0, scaffold & export portable plugins`);
+  console.log(`  ${GREEN}stitch${RESET} [init|design-md|loop|status] Everything Gemini Stitch Design Studio (DESIGN.md, React/shadcn, baton loop, Remotion)`);
   console.log(`  ${GREEN}ax, google-ax${RESET} [init|export]   Synthesize Google AX (Agent Executor) cluster manifests (Task/Workspace/Gateway/Model)`);
   console.log(`  ${GREEN}skills${RESET} [sync|search|list]     Federate and sync official Google skills (google/skills) & plugins`);
   console.log(`  ${GREEN}import${RESET} <file.json>          Import portable agent configuration bundle into workspace`);
@@ -473,7 +475,7 @@ function installProfile(profile = 'developer', isGlobal = false, customTarget = 
   // 3. Full Power Profile
   if (profile === 'full') {
     if (!isDryRun) copyRecursiveSync(skillsSrc, targetSkills);
-    console.log(`  ${GREEN}✔${RESET} ${isDryRun ? '[DRY RUN] Would install' : 'Installed'} entire skills library (124 progressive skills)`);
+    console.log(`  ${GREEN}✔${RESET} ${isDryRun ? '[DRY RUN] Would install' : 'Installed'} entire skills library (134 progressive skills)`);
 
     if (!isDryRun) copyRecursiveSync(rulesSrc, targetRules);
     console.log(`  ${GREEN}✔${RESET} ${isDryRun ? '[DRY RUN] Would install' : 'Installed'} entire rules library`);
@@ -486,7 +488,7 @@ function installProfile(profile = 'developer', isGlobal = false, customTarget = 
 
     if (fs.existsSync(agentsSrc)) {
       if (!isDryRun) copyRecursiveSync(agentsSrc, targetAgents);
-      console.log(`  ${GREEN}✔${RESET} ${isDryRun ? '[DRY RUN] Would install' : 'Installed'} 34 scoped subagents (agents/)`);
+      console.log(`  ${GREEN}✔${RESET} ${isDryRun ? '[DRY RUN] Would install' : 'Installed'} 36 scoped subagents (agents/)`);
     }
 
     // MCP Config Example
@@ -609,6 +611,40 @@ function installProfile(profile = 'developer', isGlobal = false, customTarget = 
     if (fs.existsSync(cloudPlugin)) {
       if (!isDryRun) copyRecursiveSync(cloudPlugin, path.join(targetPlugins, 'google-cloud'));
       console.log(`  ${GREEN}✔${RESET} ${isDryRun ? '[DRY RUN] Would install' : 'Installed'} plugin: google-cloud`);
+    }
+  }
+
+  // 9. Stitch Design Studio Profile
+  if (profile === 'stitch' || profile === 'design') {
+    const stitchPlugin = path.join(pluginsSrc, 'stitch-design');
+    if (fs.existsSync(stitchPlugin)) {
+      if (!isDryRun) copyRecursiveSync(stitchPlugin, path.join(targetPlugins, 'stitch-design'));
+      console.log(`  ${GREEN}✔${RESET} ${isDryRun ? '[DRY RUN] Would install' : 'Installed'} plugin: stitch-design`);
+    }
+    const stitchAgents = ['stitch-design-engineer.md', 'frontend-ui-craftsman.md'];
+    for (const a of stitchAgents) {
+      const src = path.join(agentsSrc, a);
+      if (fs.existsSync(src)) {
+        if (!isDryRun) copyRecursiveSync(src, path.join(targetAgents, a));
+        console.log(`  ${GREEN}✔${RESET} ${isDryRun ? '[DRY RUN] Would install' : 'Installed'} agent: ${a.replace('.md', '')}`);
+      }
+    }
+  }
+
+  // 10. Observability & Incident Ops Profile
+  if (profile === 'observability' || profile === 'ops') {
+    const obsPlugin = path.join(pluginsSrc, 'observability-ops');
+    if (fs.existsSync(obsPlugin)) {
+      if (!isDryRun) copyRecursiveSync(obsPlugin, path.join(targetPlugins, 'observability-ops'));
+      console.log(`  ${GREEN}✔${RESET} ${isDryRun ? '[DRY RUN] Would install' : 'Installed'} plugin: observability-ops`);
+    }
+    const obsAgents = ['incident-responder.md', 'performance-tuner.md'];
+    for (const a of obsAgents) {
+      const src = path.join(agentsSrc, a);
+      if (fs.existsSync(src)) {
+        if (!isDryRun) copyRecursiveSync(src, path.join(targetAgents, a));
+        console.log(`  ${GREEN}✔${RESET} ${isDryRun ? '[DRY RUN] Would install' : 'Installed'} agent: ${a.replace('.md', '')}`);
+      }
     }
   }
 
@@ -3316,7 +3352,8 @@ function runGuidedSetup(isGlobal = false, customTarget = null, isDryRun = false,
         { id: "game", name: "Argon 4 3D Game Studio & Spatial Audio", components: 8 },
         { id: "cloud", name: "Google Cloud Enterprise & BigQuery/Spanner", components: 11 },
         { id: "shield", name: "GeminiShield Security & Guardrails", components: 9 },
-        { id: "full", name: "Full Enterprise OS (All 171 components)", components: 171 }
+        { id: "stitch", name: "Stitch Design Studio (DESIGN.md, React/shadcn, Remotion)", components: 9 },
+        { id: "full", name: "Full Enterprise OS (All 183 components)", components: 183 }
       ],
       selectedProfile: "developer"
     }, null, 2));
@@ -3324,7 +3361,7 @@ function runGuidedSetup(isGlobal = false, customTarget = null, isDryRun = false,
   }
 
   printBanner();
-  console.log(`${BOLD}🧭 EVERYTHING GEMINI 4.0: GUIDED ONBOARDING WIZARD${RESET}`);
+  console.log(`${BOLD}🧭 EVERYTHING GEMINI 4.1: GUIDED ONBOARDING WIZARD${RESET}`);
   console.log(`${GRAY}Target Directory: ${CYAN}${targetDir}${RESET} ${isDryRun ? '[DRY RUN]' : ''}\n`);
   console.log(`${BOLD}Available Profiles:${RESET}`);
   console.log(`  ${GREEN}1. [developer]${RESET}  ${BOLD}Core Full-Stack & AI Developer${RESET} (Recommended)`);
@@ -3333,7 +3370,8 @@ function runGuidedSetup(isGlobal = false, customTarget = null, isDryRun = false,
   console.log(`  ${YELLOW}4. [game]${RESET}       ${BOLD}Argon 4 3D Game Studio${RESET} (Game Director, Spatial Architect, Audio)`);
   console.log(`  ${BLUE}5. [cloud]${RESET}      ${BOLD}Google Cloud & Data Platform${RESET} (Spanner, BigQuery, Vertex AI, Run)`);
   console.log(`  ${RED}6. [shield]${RESET}     ${BOLD}GeminiShield Security${RESET} (Credential Scrubbing, eBPF, OPA Guard)`);
-  console.log(`  ${BOLD}7. [full]${RESET}       ${BOLD}Full Enterprise OS${RESET} (All 171 modular components)\n`);
+  console.log(`  ${MAGENTA}7. [stitch]${RESET}     ${BOLD}Stitch Design Studio${RESET} (DESIGN.md, React/shadcn, Remotion)`);
+  console.log(`  ${BOLD}8. [full]${RESET}       ${BOLD}Full Enterprise OS${RESET} (All 183 modular components)\n`);
 
   console.log(`${GRAY}Defaulting to recommended profile: [developer]...${RESET}\n`);
   installProfile('developer', isGlobal, customTarget, isDryRun);
@@ -3437,6 +3475,282 @@ function runMarketing(subAction = 'launch', options = {}) {
   console.log(`  ${GREEN}✔${RESET} Reddit: Developer community posts configured for r/webdev & r/MachineLearning`);
   console.log(`  ${GREEN}✔${RESET} LinkedIn: Executive & SRE narrative on FinOps & GeminiShield\n`);
   console.log(`${GREEN}${BOLD}✔ Marketing launch kit active and ready for distribution.${RESET}\n`);
+}
+
+function runPlugin(subAction = 'list', options = {}) {
+  const action = subAction || 'list';
+  const pluginsDir = path.join(REPO_ROOT, 'plugins');
+  const marketplacePath = path.join(pluginsDir, 'marketplace.json');
+  const isDryRun = !!options.dryRun;
+  const asJson = !!options.json;
+
+  const getPluginsData = () => {
+    const list = [];
+    if (!fs.existsSync(pluginsDir)) return list;
+    const dirs = fs.readdirSync(pluginsDir, { withFileTypes: true })
+      .filter(d => d.isDirectory())
+      .map(d => d.name)
+      .sort();
+    for (const dir of dirs) {
+      const manifestPath = path.join(pluginsDir, dir, 'plugin.json');
+      let manifest = { name: dir, displayName: dir, version: VERSION, description: '', category: 'general', skills: [], rules: [], agents: [], hooks: [], mcpServers: {} };
+      if (fs.existsSync(manifestPath)) {
+        try {
+          manifest = { ...manifest, ...JSON.parse(fs.readFileSync(manifestPath, 'utf8')) };
+        } catch (_) {}
+      }
+      list.push(manifest);
+    }
+    return list;
+  };
+
+  if (action === 'list') {
+    const plugins = getPluginsData();
+    if (asJson) {
+      console.log(JSON.stringify({
+        registry: 'everything-gemini-marketplace',
+        version: VERSION,
+        totalPlugins: plugins.length,
+        plugins
+      }, null, 2));
+      return;
+    }
+    printBanner();
+    console.log(`${BOLD}🔌 Everything Gemini Plugin Marketplace 2.0 (${plugins.length} plugins)${RESET}\n`);
+    for (const p of plugins) {
+      const skillLen = Array.isArray(p.skills) ? p.skills.length : 0;
+      console.log(`  ${GREEN}✔${RESET} ${BOLD}${p.name.padEnd(20)}${RESET} ${CYAN}[${p.category}]${RESET} ${p.displayName} ${GRAY}(${skillLen} skills)${RESET}`);
+    }
+    console.log('');
+    return;
+  }
+
+  if (action === 'info') {
+    const name = (options.name || '').trim().toLowerCase();
+    const manifestPath = path.join(pluginsDir, name, 'plugin.json');
+    if (!name || !fs.existsSync(manifestPath)) {
+      if (asJson) {
+        console.log(JSON.stringify({ error: `Plugin '${name}' not found` }));
+      } else {
+        console.error(`${RED}Error: Plugin '${name}' not found.${RESET}`);
+      }
+      process.exit(1);
+    }
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    if (asJson) {
+      console.log(JSON.stringify(manifest, null, 2));
+      return;
+    }
+    printBanner();
+    console.log(`${BOLD}🔌 Plugin Specification: ${CYAN}${manifest.displayName || manifest.name}${RESET}`);
+    console.log(`Name: ${BOLD}${manifest.name}${RESET} | Version: ${GREEN}${manifest.version}${RESET} | Category: ${CYAN}${manifest.category}${RESET}\n`);
+    console.log(`${manifest.description || ''}\n`);
+    console.log(`  Skills : ${Array.isArray(manifest.skills) ? manifest.skills.join(', ') || 'none' : 'none'}`);
+    console.log(`  Rules  : ${Array.isArray(manifest.rules) ? manifest.rules.join(', ') || 'none' : 'none'}`);
+    console.log(`  Agents : ${Array.isArray(manifest.agents) ? manifest.agents.join(', ') || 'none' : 'none'}\n`);
+    return;
+  }
+
+  if (action === 'validate') {
+    const errors = [];
+    const dirs = fs.existsSync(pluginsDir)
+      ? fs.readdirSync(pluginsDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort()
+      : [];
+    const requiredFields = ['name', 'displayName', 'version', 'description', 'category'];
+    for (const dir of dirs) {
+      const manifestPath = path.join(pluginsDir, dir, 'plugin.json');
+      if (!fs.existsSync(manifestPath)) {
+        errors.push(`${dir}: missing plugin.json`);
+        continue;
+      }
+      try {
+        const parsed = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+        for (const f of requiredFields) {
+          if (!parsed[f]) errors.push(`${dir}: missing required field '${f}'`);
+        }
+        if (parsed.name && parsed.name !== dir) {
+          errors.push(`${dir}: manifest name '${parsed.name}' does not match directory '${dir}'`);
+        }
+      } catch (e) {
+        errors.push(`${dir}: invalid JSON in plugin.json`);
+      }
+    }
+    if (!fs.existsSync(marketplacePath)) {
+      errors.push('Missing plugins/marketplace.json');
+    } else {
+      try {
+        const market = JSON.parse(fs.readFileSync(marketplacePath, 'utf8'));
+        const marketNames = new Set((market.plugins || []).map(p => p.name));
+        for (const dir of dirs) {
+          if (!marketNames.has(dir)) errors.push(`marketplace.json missing entry for plugin '${dir}'`);
+        }
+      } catch (e) {
+        errors.push('Invalid JSON in plugins/marketplace.json');
+      }
+    }
+    const valid = errors.length === 0;
+    if (asJson) {
+      console.log(JSON.stringify({ valid, totalPlugins: dirs.length, errors }, null, 2));
+      if (!valid) process.exit(1);
+      return;
+    }
+    printBanner();
+    console.log(`${BOLD}🧪 Validating Everything Gemini Plugin Marketplace...${RESET}\n`);
+    if (valid) {
+      console.log(`${GREEN}${BOLD}✔ All ${dirs.length} plugin manifests and marketplace.json are valid!${RESET}\n`);
+    } else {
+      errors.forEach(err => console.error(`  ${RED}✘${RESET} ${err}`));
+      process.exit(1);
+    }
+    return;
+  }
+
+  if (action === 'create') {
+    const cleanName = (options.name || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
+    if (!cleanName) {
+      console.error(`${RED}Error: Plugin name required. Usage: everything-gemini plugin create <name>${RESET}`);
+      process.exit(1);
+    }
+    const outRoot = options.output ? path.resolve(options.output) : path.join(pluginsDir, cleanName);
+    const titleCase = cleanName.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    const files = [
+      path.join(outRoot, 'plugin.json'),
+      path.join(outRoot, 'rules', `${cleanName}-rules.md`),
+      path.join(outRoot, 'skills', `${cleanName}-core`, 'SKILL.md')
+    ];
+
+    if (!isDryRun) {
+      fs.mkdirSync(path.join(outRoot, 'rules'), { recursive: true });
+      fs.mkdirSync(path.join(outRoot, 'skills', `${cleanName}-core`), { recursive: true });
+      fs.writeFileSync(files[0], JSON.stringify({
+        name: cleanName,
+        displayName: `Everything Gemini ${titleCase}`,
+        version: VERSION,
+        description: `${titleCase} domain plugin for Everything Gemini.`,
+        category: 'custom',
+        skills: [`./skills/${cleanName}-core`],
+        rules: [`./rules/${cleanName}-rules.md`],
+        agents: [],
+        hooks: [],
+        mcpServers: {}
+      }, null, 2) + '\n', 'utf8');
+      fs.writeFileSync(files[1], `# ${titleCase} Plugin Standards\n\n- Enforce clean architectural boundaries and progressive disclosure.\n`, 'utf8');
+      fs.writeFileSync(files[2], `---\nname: ${cleanName}-core\ndescription: Provides domain workflows and standards for ${titleCase}.\n---\n\n# ${titleCase} Core\n\nFollow the guidelines in \`../../rules/${cleanName}-rules.md\`.\n`, 'utf8');
+    }
+
+    if (asJson) {
+      console.log(JSON.stringify({
+        action: 'create',
+        name: cleanName,
+        output: outRoot,
+        dryRun: isDryRun,
+        files
+      }, null, 2));
+      return;
+    }
+    printBanner();
+    console.log(`${BOLD}🔌 ${isDryRun ? '[DRY RUN] Would create' : 'Created'} Plugin: ${CYAN}${cleanName}${RESET}`);
+    console.log(`Target: ${GRAY}${outRoot}${RESET}\n`);
+    files.forEach(f => console.log(`  ${GREEN}✔${RESET} ${f}`));
+    console.log('');
+    return;
+  }
+
+  if (action === 'export') {
+    const cleanName = (options.name || '').trim().toLowerCase();
+    const format = (options.format || 'portable').toLowerCase();
+    const srcPlugin = path.join(pluginsDir, cleanName);
+    if (!cleanName || !fs.existsSync(srcPlugin)) {
+      if (asJson) {
+        console.log(JSON.stringify({ error: `Plugin '${cleanName}' not found` }));
+      } else {
+        console.error(`${RED}Error: Plugin '${cleanName}' not found.${RESET}`);
+      }
+      process.exit(1);
+    }
+    const outRoot = options.output
+      ? path.resolve(options.output)
+      : path.join(WORKSPACE_DIR, 'dist', 'plugins', cleanName);
+    const manifest = JSON.parse(fs.readFileSync(path.join(srcPlugin, 'plugin.json'), 'utf8'));
+    const exportedFiles = [
+      path.join(outRoot, 'plugin.json'),
+      path.join(outRoot, '.portable-plugin', 'plugin.json')
+    ];
+
+    if (!isDryRun) {
+      copyRecursiveSync(srcPlugin, outRoot);
+      fs.mkdirSync(path.join(outRoot, '.portable-plugin'), { recursive: true });
+      fs.writeFileSync(path.join(outRoot, '.portable-plugin', 'plugin.json'), JSON.stringify({
+        name: manifest.name,
+        displayName: manifest.displayName,
+        version: manifest.version,
+        description: manifest.description,
+        format,
+        skills: './skills/',
+        rules: './rules/',
+        mcpServers: manifest.mcpServers || {}
+      }, null, 2) + '\n', 'utf8');
+    }
+
+    if (asJson) {
+      console.log(JSON.stringify({
+        action: 'export',
+        plugin: cleanName,
+        format,
+        output: outRoot,
+        dryRun: isDryRun,
+        files: exportedFiles
+      }, null, 2));
+      return;
+    }
+    printBanner();
+    console.log(`${BOLD}📦 ${isDryRun ? '[DRY RUN] Would export' : 'Exported'} Portable Plugin: ${CYAN}${cleanName}${RESET} (${format})`);
+    console.log(`Output: ${GRAY}${outRoot}${RESET}\n`);
+    exportedFiles.forEach(f => console.log(`  ${GREEN}✔${RESET} ${f}`));
+    console.log('');
+    return;
+  }
+
+  console.error(`${RED}Error: Unknown plugin subcommand '${action}'. Use list, info, validate, create, or export.${RESET}`);
+  process.exit(1);
+}
+
+function runStitch(subAction = 'status', options = {}) {
+  const action = subAction || 'status';
+  const output = options.output || '.';
+  const isDryRun = !!options.dryRun;
+  const asJson = !!options.json;
+  const scriptPath = path.join(REPO_ROOT, 'plugins', 'stitch-design', 'skills', 'stitch-loop', 'scripts', 'stitch-loop.sh');
+
+  if (fs.existsSync(scriptPath)) {
+    const jsonFlag = asJson ? ' --json' : '';
+    const dryFlag = isDryRun ? ' --dry-run' : '';
+    const outFlag = output ? ` -o "${output}"` : '';
+    try {
+      execSync(`bash "${scriptPath}" "${action}"${outFlag}${jsonFlag}${dryFlag}`, { stdio: 'inherit', cwd: WORKSPACE_DIR });
+    } catch (err) {
+      process.exitCode = err.status || 1;
+    }
+    return;
+  }
+
+  const result = {
+    studio: 'Everything Gemini Stitch Design Studio',
+    version: VERSION,
+    action,
+    status: isDryRun ? 'DRY_RUN' : 'OPERATIONAL',
+    dryRun: isDryRun,
+    output,
+    skillsCount: 6,
+    artifacts: ['stitch-enhance-prompt', 'stitch-design-md', 'stitch-react-components', 'stitch-shadcn-ui', 'stitch-loop', 'stitch-remotion-walkthrough']
+  };
+  if (asJson) {
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
+  printBanner();
+  console.log(`${BOLD}🎨 Everything Gemini Stitch Design Studio v${VERSION}${RESET}`);
+  console.log(`Action: ${CYAN}${action}${RESET} | Output: ${BOLD}${output}${RESET}\n`);
 }
 
 function runValidate() {
@@ -4390,11 +4704,11 @@ _everything_gemini() {
   COMPREPLY=()
   cur="\${COMP_WORDS[COMP_CWORD]}"
   prev="\${COMP_WORDS[COMP_CWORD-1]}"
-  commands="doctor list init install setup guided status check update sync scaffold new new-skill new-agent add remove test-skill test-all benchmark info show graph completion validate version help diff export import bundle pack search find audit harness2 harness estimate cost-oracle harness3 auto-bench ui mission-control swarm thinking resilience mutate telemetry trace cross-repo compact phpcheck php2shell darwin evolve cve cve-mitigate superpowers superpower egm elephant-goldfish ax google-ax skills skill game-studio agency astryx shield marketing"
+  commands="doctor list init install setup guided status check update sync scaffold new new-skill new-agent add remove test-skill test-all benchmark info show graph completion validate version help diff export import bundle pack search find audit harness2 harness estimate cost-oracle harness3 auto-bench ui mission-control swarm thinking resilience mutate telemetry trace cross-repo compact phpcheck php2shell darwin evolve cve cve-mitigate superpowers superpower egm elephant-goldfish ax google-ax skills skill game-studio agency astryx shield marketing plugin plugins stitch design-studio"
   skills="agent-evals ai-first-engineering apache-kafka-streams api-craftsman architecture-designer argo-workflows axum-web-service bigquery-vector-search browser-qa-tester chromadb-vector-store cilium-ebpf-networking clickhouse-analytics cloud-run-agents cloudflare-r2-object-storage cloudflare-workers context-caching context-compactor context-distillation-compressor context-warmer continuous-learning cost-oracle-finops cross-repo-swarm-sync cve-remediation-orchestrator database-architect dataproc-spark-analytics dbt-transformation debezium-cdc devops-pipeline distributed-rate-limiting docker-compose-orchestrator duckdb-local-olap dynamic-thinking-allocation ebpf-microvm-sandbox ebpf-sandbox-enforcer envoy-ai-gateway ephemeral-swarm-orchestrator fastapi-production fullstack-nextjs gemini-function-calling gemini-grounding gemini-live-multimodal gemini-multimodal git-craftsman github-ops google-ax google-flow-orchestrator graphql-architect grpc-connect-rpc harness2-recursive-optimization harness3-mutation-testing keda-event-autoscaling kubernetes-operator langgraph-orchestrator litellm-proxy-gateway milvus-vector-clustering nats-jetstream opa-gatekeeper-policy open-telemetry-tracing opentelemetry-agent-observability performance-profiler php2shell-version-auditor phpcheck-server phpcheck-url playwright-visual-regression pubsub-event-mesh quantum-safe-cryptography rag-architect redis-cache-patterns repo-onboarding root-cause-debugger security-audit spanner-change-streams spanner-graph-rag speculative-decoding-orchestrator stripe-integration subagent-handoff supabase-architect svelte-kit-architect tdd-workflow temporal-workflows triton-inference-server trpc-react-query turborepo-monorepo vault-secrets-management vertex-ai-feature-store vllm-inference wasm-rust-optimizer webrtc-agent-gateway antigravity-sdk-orchestrator responsive-design agent-platform-eval-flywheel agent-platform-rag-engine developing-genkit gke-ai-troubleshooting-tpu google-cloud-storage-fuse"
   agents="architect browser-qa build-repair code-reviewer cross-repo-orchestrator database-migrator documentation-writer incident-responder mlops-engineer performance-tuner planner platform-engineer release-engineer resilience-engineer security-auditor swarm-coordinator"
   hooks="auto-lint-formatter budget-guard context-compactor drift-detector ephemeral-context gemini-shield goal-verifier human-gate learned-instincts safety-shield secret-scrubber thinking-budget"
-  plugins="core google-cloud python-ai security-shield web-fullstack"
+  plugins="core gemini-argon-3d google-cloud observability-ops plugin-forge python-ai security-shield stitch-design web-fullstack workspace-connect"
 
   case "\${prev}" in
     everything-gemini|eagy|egemini)
@@ -4426,7 +4740,7 @@ _everything_gemini() {
       return 0
       ;;
     --profile)
-      COMPREPLY=( $(compgen -W "core developer full" -- "\${cur}") )
+      COMPREPLY=( $(compgen -W "core developer agency astryx game cloud shield stitch observability full" -- "\${cur}") )
       return 0
       ;;
   esac
@@ -4582,7 +4896,28 @@ function showComponentInfo(query1, query2) {
     return;
   }
 
-  console.error(`\n${RED}Error: Component '${cleanName}' not found in catalog (checked skills, agents, and hooks).${RESET}\n`);
+  if (!explicitType || explicitType === 'plugin') {
+    const pluginDir = path.join(REPO_ROOT, 'plugins', cleanName);
+    const pluginJson = path.join(pluginDir, 'plugin.json');
+    if (fs.existsSync(pluginJson)) {
+      printBanner();
+      const parsed = JSON.parse(fs.readFileSync(pluginJson, 'utf8'));
+      console.log(`${BOLD}🔌 Plugin Specification: ${CYAN}${parsed.displayName || cleanName}${RESET}`);
+      console.log(`Directory: ${GRAY}${pluginDir}${RESET}\n`);
+      console.log(`  Name        : ${BOLD}${parsed.name}${RESET}`);
+      console.log(`  Version     : ${GREEN}${parsed.version || VERSION}${RESET}`);
+      console.log(`  Category    : ${CYAN}${parsed.category || 'general'}${RESET}`);
+      console.log(`  Description : ${parsed.description || ''}`);
+      console.log(`  Skills      : ${Array.isArray(parsed.skills) ? parsed.skills.join(', ') || 'none' : 'none'}`);
+      console.log(`  Rules       : ${Array.isArray(parsed.rules) ? parsed.rules.join(', ') || 'none' : 'none'}`);
+      console.log(`  Agents      : ${Array.isArray(parsed.agents) ? parsed.agents.join(', ') || 'none' : 'none'}`);
+      const mcpKeys = parsed.mcpServers ? Object.keys(parsed.mcpServers) : [];
+      console.log(`  MCP Servers : ${mcpKeys.length ? mcpKeys.join(', ') : 'none'}\n`);
+      return;
+    }
+  }
+
+  console.error(`\n${RED}Error: Component '${cleanName}' not found in catalog (checked skills, agents, hooks, and plugins).${RESET}\n`);
   process.exit(1);
 }
 
@@ -5398,6 +5733,44 @@ switch (command) {
       else if (!args[i].startsWith('-') && platform === 'all') platform = args[i];
     }
     runMarketing(subAction, { platform, dryRun: isDryRun, json: asJson });
+    break;
+  }
+  case 'plugin':
+  case 'plugins': {
+    const subAction = (args[1] && !args[1].startsWith('-')) ? args[1] : 'list';
+    let name = '';
+    let format = 'portable';
+    let output = null;
+    let isDryRun = false;
+    let asJson = false;
+    const startIndex = (args[1] && !args[1].startsWith('-')) ? 2 : 1;
+    for (let i = startIndex; i < args.length; i++) {
+      if ((args[i] === '-f' || args[i] === '--format') && args[i + 1]) format = args[++i];
+      else if (args[i].startsWith('--format=')) format = args[i].split('=')[1];
+      else if ((args[i] === '-o' || args[i] === '--output') && args[i + 1]) output = args[++i];
+      else if (args[i].startsWith('--output=')) output = args[i].split('=')[1];
+      else if (args[i] === '--dry-run') isDryRun = true;
+      else if (args[i] === '--json') asJson = true;
+      else if (!args[i].startsWith('-') && !name) name = args[i];
+    }
+    runPlugin(subAction, { name, format, output, dryRun: isDryRun, json: asJson });
+    break;
+  }
+  case 'stitch':
+  case 'design-studio': {
+    const subAction = (args[1] && !args[1].startsWith('-')) ? args[1] : 'status';
+    let output = '.';
+    let isDryRun = false;
+    let asJson = false;
+    const startIndex = (args[1] && !args[1].startsWith('-')) ? 2 : 1;
+    for (let i = startIndex; i < args.length; i++) {
+      if ((args[i] === '-o' || args[i] === '--output') && args[i + 1]) output = args[++i];
+      else if (args[i].startsWith('--output=')) output = args[i].split('=')[1];
+      else if (args[i] === '--dry-run') isDryRun = true;
+      else if (args[i] === '--json') asJson = true;
+      else if (!args[i].startsWith('-') && output === '.') output = args[i];
+    }
+    runStitch(subAction, { output, dryRun: isDryRun, json: asJson });
     break;
   }
   case 'version':

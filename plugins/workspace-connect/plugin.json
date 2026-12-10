@@ -1,0 +1,34 @@
+{
+  "name": "workspace-connect",
+  "displayName": "Everything Gemini Workspace & Delivery Connectors",
+  "version": "4.1.0",
+  "description": "Unified developer workflow plugin connecting issue trackers, pull requests, release notes, and team chat channels through MCP server blueprints.",
+  "category": "productivity",
+  "skills": [
+    "./skills/issue-pr-sync-orchestrator"
+  ],
+  "rules": [
+    "./rules/connector-governance.md"
+  ],
+  "agents": [
+    "release-engineer",
+    "documentation-writer"
+  ],
+  "hooks": [],
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ]
+    },
+    "slack": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-slack"
+      ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "registry": "everything-gemini-marketplace",
+  "schemaVersion": "2.0.0",
+  "version": "4.1.0",
+  "plugins": [
+    {
+      "name": "core",
+      "displayName": "Everything Gemini Core Safety & Engineering",
+      "version": "4.1.0",
+      "category": "core",
+      "path": "./core",
+      "description": "Foundational engineering discipline, baseline safety guardrails, and core lifecycle hooks for Google Gemini & Antigravity.",
+      "skillsCount": 0,
+      "agentsCount": 0
+    },
+    {
+      "name": "gemini-argon-3d",
+      "displayName": "Everything Gemini Argon 4 3D & Spatial Suite",
+      "version": "4.1.0",
+      "category": "gaming",
+      "path": "./gemini-argon-3d",
+      "description": "3D spatial computing, WebGPU PBR rendering, and real-time game architecture for Gemini 4 Argon engines.",
+      "skillsCount": 1,
+      "agentsCount": 2
+    },
+    {
+      "name": "google-cloud",
+      "displayName": "Everything Gemini Cloud & Agent Platform Suite",
+      "version": "4.1.0",
+      "category": "cloud",
+      "path": "./google-cloud",
+      "description": "Production cloud architecture, Genkit workflows, RAG engines, TPU troubleshooting, and Cloud Storage FUSE integrations.",
+      "skillsCount": 5,
+      "agentsCount": 2
+    },
+    {
+      "name": "observability-ops",
+      "displayName": "Everything Gemini Observability & Incident Ops",
+      "version": "4.1.0",
+      "category": "devops",
+      "path": "./observability-ops",
+      "description": "Production observability plugin for log/trace anomaly correlation, thread stack & heap crash-dump forensics, and automated incident triage.",
+      "skillsCount": 2,
+      "agentsCount": 2
+    },
+    {
+      "name": "plugin-forge",
+      "displayName": "Everything Gemini Plugin Forge",
+      "version": "4.1.0",
+      "category": "meta",
+      "path": "./plugin-forge",
+      "description": "Meta-plugin for architecting, scaffolding, validating, and exporting portable Everything Gemini plugins, skills, rules, and MCP server bundles.",
+      "skillsCount": 1,
+      "agentsCount": 1
+    },
+    {
+      "name": "python-ai",
+      "displayName": "Everything Gemini Python & AI Systems",
+      "version": "4.1.0",
+      "category": "ai",
+      "path": "./python-ai",
+      "description": "Autonomous Python agent orchestration, Antigravity SDK workflows, and LLM systems engineering standards.",
+      "skillsCount": 1,
+      "agentsCount": 1
+    },
+    {
+      "name": "security-shield",
+      "displayName": "Everything Gemini Security Shield",
+      "version": "4.1.0",
+      "category": "security",
+      "path": "./security-shield",
+      "description": "Zero-trust runtime guardrails, credential scrubbing, and destructive command gating for autonomous agent harnesses.",
+      "skillsCount": 0,
+      "agentsCount": 2
+    },
+    {
+      "name": "stitch-design",
+      "displayName": "Everything Gemini Stitch Design Studio",
+      "version": "4.1.0",
+      "category": "design",
+      "path": "./stitch-design",
+      "description": "End-to-end AI design-to-code studio: prompt enhancement, canonical DESIGN.md extraction, React & shadcn/ui codegen, autonomous multi-screen stitch-loop, and Remotion video walkthroughs.",
+      "skillsCount": 6,
+      "agentsCount": 3
+    },
+    {
+      "name": "web-fullstack",
+      "displayName": "Everything Gemini Web Fullstack Suite",
+      "version": "4.1.0",
+      "category": "frontend",
+      "path": "./web-fullstack",
+      "description": "Responsive modern web architecture, accessible frontend craftsmanship, and fullstack delivery workflows.",
+      "skillsCount": 1,
+      "agentsCount": 2
+    },
+    {
+      "name": "workspace-connect",
+      "displayName": "Everything Gemini Workspace & Delivery Connectors",
+      "version": "4.1.0",
+      "category": "productivity",
+      "path": "./workspace-connect",
+      "description": "Unified developer workflow plugin connecting issue trackers, pull requests, release notes, and team chat channels through MCP server blueprints.",
+      "skillsCount": 1,
+      "agentsCount": 2
+    }
+  ]
+}

@@ -1,3 +1,19 @@
 {
-  "name": "Everything Gemini Security Shield"
+  "name": "security-shield",
+  "displayName": "Everything Gemini Security Shield",
+  "version": "4.1.0",
+  "description": "Zero-trust runtime guardrails, credential scrubbing, and destructive command gating for autonomous agent harnesses.",
+  "category": "security",
+  "skills": [],
+  "rules": [
+    "./rules/zero-trust.md"
+  ],
+  "agents": [
+    "security-auditor",
+    "gemini-shield-sentinel"
+  ],
+  "hooks": [
+    "./hooks.json"
+  ],
+  "mcpServers": {}
 }

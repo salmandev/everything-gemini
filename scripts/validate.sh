@@ -79,6 +79,55 @@ if [ -f "$REPO_ROOT/action.yml" ]; then
   fi
 fi
 
+# Validate Plugin v2 manifests and marketplace.json
+if ! node -e "
+const fs = require('fs');
+const path = require('path');
+const pluginsDir = path.join(process.cwd(), 'plugins');
+const marketPath = path.join(pluginsDir, 'marketplace.json');
+if (!fs.existsSync(marketPath)) {
+  console.error('Missing plugins/marketplace.json');
+  process.exit(1);
+}
+const market = JSON.parse(fs.readFileSync(marketPath, 'utf8'));
+const marketNames = new Set((market.plugins || []).map(p => p.name));
+const dirs = fs.readdirSync(pluginsDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort();
+const required = ['name', 'displayName', 'version', 'description', 'category'];
+for (const dir of dirs) {
+  const pj = path.join(pluginsDir, dir, 'plugin.json');
+  if (!fs.existsSync(pj)) {
+    console.error('Missing plugin.json in plugins/' + dir);
+    process.exit(1);
+  }
+  const parsed = JSON.parse(fs.readFileSync(pj, 'utf8'));
+  for (const field of required) {
+    if (!parsed[field]) {
+      console.error('plugins/' + dir + '/plugin.json missing field: ' + field);
+      process.exit(1);
+    }
+  }
+  if (parsed.name !== dir) {
+    console.error('plugins/' + dir + '/plugin.json name mismatch: ' + parsed.name);
+    process.exit(1);
+  }
+  if (!marketNames.has(dir)) {
+    console.error('plugins/marketplace.json missing entry for: ' + dir);
+    process.exit(1);
+  }
+}
+for (const name of marketNames) {
+  if (!dirs.includes(name)) {
+    console.error('plugins/marketplace.json references unknown plugin directory: ' + name);
+    process.exit(1);
+  }
+}
+" 2>/dev/null; then
+  echo "    ❌ ERROR: Plugin v2 manifest or marketplace.json validation failed"
+  ERRORS=$((ERRORS + 1))
+else
+  echo "    ✔ Plugin Marketplace 2.0 manifests and registry verified"
+fi
+
 # Validate Relative Documentation Links
 if ! node -e "
 const fs = require('fs');
@@ -117,7 +166,7 @@ fi
 
 # 4. Validate Shell Scripts & CLI Executability
 echo "  [4/6] Verifying script permissions & code syntax..."
-EXEC_FILES=$(find "$REPO_ROOT/scripts" "$REPO_ROOT/hooks" "$REPO_ROOT/skills" "$REPO_ROOT/examples" "$REPO_ROOT/bin" -type f \( -name "*.sh" -o -name "everything-gemini" \) 2>/dev/null || true)
+EXEC_FILES=$(find "$REPO_ROOT/scripts" "$REPO_ROOT/hooks" "$REPO_ROOT/skills" "$REPO_ROOT/plugins" "$REPO_ROOT/examples" "$REPO_ROOT/bin" -type f \( -name "*.sh" -o -name "everything-gemini" \) 2>/dev/null || true)
 
 for exec_file in $EXEC_FILES; do
   rel_path="${exec_file#$REPO_ROOT/}"

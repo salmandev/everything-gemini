@@ -90,9 +90,9 @@ it('should benchmark ecosystem components and output valid JSON with --json', ()
   const res = runCli('benchmark --json');
   assert.strictEqual(res.status, 0);
   const data = JSON.parse(res.stdout);
-  assert.strictEqual(data.totalComponents, 171);
-  assert.strictEqual(data.progressiveSkillsCount, 124);
-  assert.strictEqual(data.scopedAgentsCount, 34);
+  assert.strictEqual(data.totalComponents, 183);
+  assert.strictEqual(data.progressiveSkillsCount, 134);
+  assert.strictEqual(data.scopedAgentsCount, 36);
   assert.strictEqual(data.lifecycleHooksCount, 13);
   assert(data.totalRunbookTokens > 15000, 'Expected >15,000 runbook tokens');
   assert(data.estimatedTokensSavedPerTurn > 8000, 'Expected significant token savings');
@@ -316,7 +316,7 @@ try {
     const dryRes = runCli(`bundle --output "${bundleTarget}" --dry-run`);
     assert.strictEqual(dryRes.status, 0);
     assert.match(dryRes.stdout, /DRY RUN MODE ACTIVATED/);
-    assert.match(dryRes.stdout, /Skills to bundle: 124/);
+    assert.match(dryRes.stdout, /Skills to bundle: 134/);
     assert.strictEqual(fs.existsSync(bundleTarget), false, 'Dry run should not create destination directory');
 
     // JSON Dry-run mode
@@ -324,7 +324,7 @@ try {
     assert.strictEqual(jsonRes.status, 0);
     const dryData = JSON.parse(jsonRes.stdout);
     assert.strictEqual(dryData.dryRun, true);
-    assert.strictEqual(dryData.manifest.components.totalCount, 171);
+    assert.strictEqual(dryData.manifest.components.totalCount, 183);
 
     // Live mode
     const liveRes = runCli(`bundle --output "${bundleTarget}"`);
@@ -477,8 +477,8 @@ try {
     assert.strictEqual(jsonRes.status, 0);
     const dryData = JSON.parse(jsonRes.stdout);
     assert.strictEqual(dryData.dryRun, true);
-    assert.strictEqual(dryData.manifest.metrics.total_skills, 124);
-    assert.strictEqual(dryData.manifest.metrics.total_subagents, 34);
+    assert.strictEqual(dryData.manifest.metrics.total_skills, 134);
+    assert.strictEqual(dryData.manifest.metrics.total_subagents, 36);
     assert.strictEqual(dryData.manifest.metrics.total_hooks, 13);
 
     // Live mode
@@ -524,13 +524,13 @@ try {
   });
 
   // Benchmark Components Verification
-  it('should report 171 components, 124 skills, 34 subagents, and 13 hooks in benchmark --json', () => {
+  it('should report 183 components, 134 skills, 36 subagents, and 13 hooks in benchmark --json', () => {
     const res = runCli('benchmark --json');
     assert.strictEqual(res.status, 0);
     const data = JSON.parse(res.stdout);
-    assert.strictEqual(data.totalComponents, 171, 'Total components should be 171');
-    assert.strictEqual(data.progressiveSkillsCount, 124, 'Progressive skills should be 124');
-    assert.strictEqual(data.scopedAgentsCount, 34, 'Scoped agents should be 34');
+    assert.strictEqual(data.totalComponents, 183, 'Total components should be 183');
+    assert.strictEqual(data.progressiveSkillsCount, 134, 'Progressive skills should be 134');
+    assert.strictEqual(data.scopedAgentsCount, 36, 'Scoped agents should be 36');
     assert.strictEqual(data.lifecycleHooksCount, 13, 'Lifecycle hooks should be 13');
   });
 
@@ -644,8 +644,8 @@ try {
     const jsonRes = runCli('ui --json');
     assert.strictEqual(jsonRes.status, 0);
     const data = JSON.parse(jsonRes.stdout);
-    assert.strictEqual(data.metrics.totalComponents, 171);
-    assert.strictEqual(data.metrics.progressiveSkills, 124);
+    assert.strictEqual(data.metrics.totalComponents, 183);
+    assert.strictEqual(data.metrics.progressiveSkills, 134);
     assert.ok(data.endpoints.dashboard);
   });
 
@@ -1154,7 +1154,7 @@ try {
     assert.strictEqual(resSetup.status, 0);
     const dataSetup = JSON.parse(resSetup.stdout);
     assert.strictEqual(dataSetup.dryRun, true);
-    assert.strictEqual(dataSetup.availableProfiles.length, 7);
+    assert.strictEqual(dataSetup.availableProfiles.length, 8);
     assert.strictEqual(dataSetup.selectedProfile, 'developer');
 
     // install --guided --json --dry-run
@@ -1188,6 +1188,75 @@ try {
       assert.strictEqual(resSkill.status, 0);
       assert.match(resSkill.stdout, new RegExp(skill));
     }
+  });
+
+  // v4.1.0 Plugin Marketplace 2.0 & Stitch Design Studio tests
+  it('should support plugin marketplace 2.0 and stitch design studio commands in v4.1.0', () => {
+    const resList = runCli('plugin list --json');
+    assert.strictEqual(resList.status, 0);
+    const dataList = JSON.parse(resList.stdout);
+    assert.strictEqual(dataList.totalPlugins, 10);
+    const pluginNames = dataList.plugins.map(p => p.name);
+    for (const expected of ['stitch-design', 'plugin-forge', 'observability-ops', 'workspace-connect']) {
+      assert.ok(pluginNames.includes(expected), `Expected plugin ${expected} in marketplace`);
+    }
+
+    const resVal = runCli('plugin validate --json');
+    assert.strictEqual(resVal.status, 0);
+    const dataVal = JSON.parse(resVal.stdout);
+    assert.strictEqual(dataVal.valid, true);
+    assert.strictEqual(dataVal.errors.length, 0);
+
+    const resPluginInfo = runCli('plugin info stitch-design --json');
+    assert.strictEqual(resPluginInfo.status, 0);
+    const dataPluginInfo = JSON.parse(resPluginInfo.stdout);
+    assert.strictEqual(dataPluginInfo.name, 'stitch-design');
+    assert.strictEqual(dataPluginInfo.skills.length, 6);
+
+    const resCreate = runCli('plugin create demo-pack --dry-run --json');
+    assert.strictEqual(resCreate.status, 0);
+    const dataCreate = JSON.parse(resCreate.stdout);
+    assert.strictEqual(dataCreate.dryRun, true);
+    assert.strictEqual(dataCreate.name, 'demo-pack');
+
+    const resExport = runCli('plugin export stitch-design --format portable --dry-run --json');
+    assert.strictEqual(resExport.status, 0);
+    const dataExport = JSON.parse(resExport.stdout);
+    assert.strictEqual(dataExport.dryRun, true);
+    assert.strictEqual(dataExport.plugin, 'stitch-design');
+    assert.strictEqual(dataExport.format, 'portable');
+
+    const resStitchStatus = runCli('stitch status --json');
+    assert.strictEqual(resStitchStatus.status, 0);
+    const dataStitchStatus = JSON.parse(resStitchStatus.stdout);
+    assert.match(dataStitchStatus.studio, /Stitch Design Studio/);
+
+    const resStitchDesign = runCli('stitch design-md --dry-run --json');
+    assert.strictEqual(resStitchDesign.status, 0);
+    const dataStitchDesign = JSON.parse(resStitchDesign.stdout);
+    assert.strictEqual(dataStitchDesign.dryRun, true);
+    assert.match(dataStitchDesign.studio, /Stitch Design Studio/);
+
+    const resStitchLoop = runCli('stitch loop --dry-run --json');
+    assert.strictEqual(resStitchLoop.status, 0);
+    const dataStitchLoop = JSON.parse(resStitchLoop.stdout);
+    assert.strictEqual(dataStitchLoop.dryRun, true);
+
+    for (const agent of ['stitch-design-engineer', 'plugin-architect']) {
+      const resAgent = runCli(`info ${agent}`);
+      assert.strictEqual(resAgent.status, 0);
+      assert.match(resAgent.stdout, new RegExp(agent, 'i'));
+    }
+
+    for (const skill of ['stitch-design-md', 'stitch-loop', 'plugin-forge-architect', 'log-trace-triage', 'issue-pr-sync-orchestrator']) {
+      const resSkill = runCli(`info ${skill}`);
+      assert.strictEqual(resSkill.status, 0);
+      assert.match(resSkill.stdout, new RegExp(skill));
+    }
+
+    const resInfoPlugin = runCli('info plugin stitch-design');
+    assert.strictEqual(resInfoPlugin.status, 0);
+    assert.match(resInfoPlugin.stdout, /Stitch Design Studio/);
   });
 
 } finally {

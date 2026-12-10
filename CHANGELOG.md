@@ -4,6 +4,31 @@ All notable changes to **Everything Gemini (`everything-gemini`)** will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.0] - 2026-12-04
+
+### Added
+- **Plugin Marketplace 2.0 & Stitch Design Studio (183 Total Components, 134 Progressive Skills, 36 Scoped Subagents, 13 Lifecycle Hooks, 10 First-Party Plugins)**:
+  - **Everything Gemini Plugin Spec v2 & Marketplace Registry** ([`plugins/marketplace.json`](plugins/marketplace.json)):
+    - Upgraded all 6 existing plugin manifests (`core`, `gemini-argon-3d`, `google-cloud`, `python-ai`, `security-shield`, `web-fullstack`) to Plugin Spec v2 (`name`, `displayName`, `version`, `description`, `category`, `skills`, `rules`, `agents`, `hooks`, `mcpServers`).
+    - Added automated Plugin Spec v2 and `marketplace.json` integrity validation to [`scripts/validate.sh`](scripts/validate.sh).
+  - **Stitch Design Studio Plugin** (`plugins/stitch-design/`, 6 skills):
+    - [`stitch-enhance-prompt`](plugins/stitch-design/skills/stitch-enhance-prompt/SKILL.md): Expands rough UI requests into structured design briefs with grids, typography, and micro-states.
+    - [`stitch-design-md`](plugins/stitch-design/skills/stitch-design-md/SKILL.md): Extracts and maintains a canonical `DESIGN.md` token contract.
+    - [`stitch-react-components`](plugins/stitch-design/skills/stitch-react-components/SKILL.md): Generates token-bound, modular React 19 components.
+    - [`stitch-shadcn-ui`](plugins/stitch-design/skills/stitch-shadcn-ui/SKILL.md): Discovers and configures accessible Radix / `shadcn/ui` primitives aligned with `DESIGN.md`.
+    - [`stitch-loop`](plugins/stitch-design/skills/stitch-loop/SKILL.md) + executable runner [`stitch-loop.sh`](plugins/stitch-design/skills/stitch-loop/scripts/stitch-loop.sh): Autonomous multi-screen baton loop (`.stitch/next-prompt.md`).
+    - [`stitch-remotion-walkthrough`](plugins/stitch-design/skills/stitch-remotion-walkthrough/SKILL.md): Programmatic Remotion React video walkthrough compositions.
+  - **Plugin Forge Meta-Plugin** (`plugins/plugin-forge/`, 1 skill):
+    - [`plugin-forge-architect`](plugins/plugin-forge/skills/plugin-forge-architect/SKILL.md): Blueprints, validates, and packages portable Everything Gemini plugins.
+  - **Observability & Incident Ops Plugin** (`plugins/observability-ops/`, 2 skills):
+    - [`log-trace-triage`](plugins/observability-ops/skills/log-trace-triage/SKILL.md) & [`crash-dump-analyzer`](plugins/observability-ops/skills/crash-dump-analyzer/SKILL.md): OpenTelemetry log/trace correlation and thread stack/heap crash forensics.
+  - **Workspace & Delivery Connectors Plugin** (`plugins/workspace-connect/`, 1 skill):
+    - [`issue-pr-sync-orchestrator`](plugins/workspace-connect/skills/issue-pr-sync-orchestrator/SKILL.md): Cross-tool PR, issue tracker, and team chat release synchronization.
+  - **2 New Scoped Subagents (`agents/`)**:
+    - [`stitch-design-engineer`](agents/stitch-design-engineer.md) (35th subagent) & [`plugin-architect`](agents/plugin-architect.md) (36th subagent).
+  - **CLI Commands (`everything-gemini plugin` & `everything-gemini stitch`)**:
+    - Full marketplace management (`list`, `info`, `validate`, `create`, `export --format portable`) and Stitch Design Studio runner (`init`, `design-md`, `loop`, `status`), plus `stitch` and `observability` install profiles.
+
 ## [4.0.0] - 2026-11-16
 
 ### Added

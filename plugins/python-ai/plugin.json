@@ -1,3 +1,18 @@
 {
-  "name": "Everything Gemini Python & AI Systems"
+  "name": "python-ai",
+  "displayName": "Everything Gemini Python & AI Systems",
+  "version": "4.1.0",
+  "description": "Autonomous Python agent orchestration, Antigravity SDK workflows, and LLM systems engineering standards.",
+  "category": "ai",
+  "skills": [
+    "./skills/antigravity-sdk-orchestrator"
+  ],
+  "rules": [
+    "./rules/ai-agent-patterns.md"
+  ],
+  "agents": [
+    "mlops-engineer"
+  ],
+  "hooks": [],
+  "mcpServers": {}
 }

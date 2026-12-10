@@ -1,3 +1,23 @@
 {
-  "name": "Everything Gemini Google Cloud & Agent Platform Plugin"
+  "name": "google-cloud",
+  "displayName": "Everything Gemini Cloud & Agent Platform Suite",
+  "version": "4.1.0",
+  "description": "Production cloud architecture, Genkit workflows, RAG engines, TPU troubleshooting, and Cloud Storage FUSE integrations.",
+  "category": "cloud",
+  "skills": [
+    "./skills/agent-platform-eval-flywheel",
+    "./skills/agent-platform-rag-engine",
+    "./skills/developing-genkit",
+    "./skills/gke-ai-troubleshooting-tpu",
+    "./skills/google-cloud-storage-fuse"
+  ],
+  "rules": [
+    "./rules/cloud-architecture-standards.md"
+  ],
+  "agents": [
+    "platform-engineer",
+    "mlops-engineer"
+  ],
+  "hooks": [],
+  "mcpServers": {}
 }
